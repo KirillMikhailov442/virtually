@@ -3,6 +3,7 @@ import { Mic, PhoneOff, Video } from "lucide-react";
 import { SITE_NAME } from "@shared/config";
 
 import { PARTICIPANTS, PHONE_PARTICIPANT_COUNT } from "../model/preview.const";
+import { AnimatedPreview } from "./animated-preview";
 import styles from "./call-preview.module.scss";
 
 interface CallPreviewProps {
@@ -12,7 +13,7 @@ interface CallPreviewProps {
 
 export function CallPreview({ meeting, recording }: CallPreviewProps) {
   return (
-    <div aria-hidden="true" className={styles.preview}>
+    <AnimatedPreview>
       <div className={styles.desktop} data-preview-device="desktop">
         <div className={styles.browser}>
           <div className={styles.windowDots}>
@@ -62,6 +63,6 @@ export function CallPreview({ meeting, recording }: CallPreviewProps) {
           </span>
         </div>
       </div>
-    </div>
+    </AnimatedPreview>
   );
 }
