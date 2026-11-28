@@ -1,75 +1,34 @@
-# Virtually — a video call service.
-A free and open alternative to video conferencing. Create instant calls without registration. Free, with no time limits or hidden fees.
+# Virtually
 
-## ✨ Features
-* The video call can continue after the owner leaves it
-* Does not require entering real data or linking to accounts from other services
-* Encrypts all cookie files
-* Open source code
+Монорепозиторий веб-приложения для видеозвонков и статического лендинга. Для работы нужны Node.js 24 и pnpm 12.3.4.
 
-## 🛠 Technologies
-* React 19
-* Next.js 15
-* Framer-motion
-* TypeScript
-* Redux toolkit
-* React hook form, zod
-* UUID
-* Chakra UI v3
-* Ant design
-* SASS (SCSS)
-* TailwindCSS
-* Socket.io
-* Express.js
-* Peer.js
+## Локальный запуск
 
-## 🚀 Quick start
-1. Clone the repository:
-```bash
-git clone https://github.com/KirillMikhailov442/virtually.git
+```sh
+pnpm install
 ```
 
-2. Install dependencies:
-```bash
-npm install
-# or
-yarn install
+| Команда            | Приложение       | Адрес                                             |
+| ------------------ | ---------------- | ------------------------------------------------- |
+| `pnpm dev`         | React и Vite     | [localhost:5173/app/](http://localhost:5173/app/) |
+| `pnpm dev:landing` | Next.js, EN и RU | [localhost:3000](http://localhost:3000)           |
+
+## Сборка и публикация
+
+```sh
+SITE_ORIGIN=https://example.com pnpm build:pwa
 ```
 
-3. Run server:
-```bash
-npm run server-start
-```
-After entering the command in the terminal, the following message is displayed:
-``The server is running on port 3000``
+- `pnpm build` собирает приложение в `apps/web/dist` для `/app/`.
+- `pnpm build:landing` экспортирует лендинг в `apps/landing/out` для `/` и `/ru/`.
+- `pnpm build:pwa` запускает обе сборки. У каждого PWA свой манифест и кеш. После первого запуска онлайн интерфейсы доступны без сети. Для звонков нужно подключение.
 
-4. Run peer.js server:
-```bash
-npm install -g peer
-peerjs --port 3002 # you can specify any other port except 3000
-```
-After entering the command in the terminal, the following message is displayed:
-``Started PeerServer on ::, port: 3002, path: /``
+`SITE_ORIGIN` задаёт публичный адрес для canonical, hreflang и карточек соцсетей. Храните его в `apps/landing/.env.local` по образцу `apps/landing/.env.example` или в переменной GitHub Actions `SITE_ORIGIN`. При смене домена пересоберите лендинг. Ссылки на `/app/` работают на текущем домене независимо от переменной.
 
-5. Run the application:
-```bash
-npm run dev
-# or
-yarn dev
-```
+Корневой `nginx.conf` обслуживает обе сборки на одном домене. Разместите проект в `/var/www/virtually` или обновите `root` и `alias` в серверной копии файла. Проверьте её через `nginx -t` перед перезагрузкой. Для установки PWA с публичного адреса нужен HTTPS.
 
-6. Open application:
-Open [http://localhost:3001](http://localhost:3001) in your browser
+## Проверки
 
-## 🏃🏼‍♂ How to use the app
-1. Come up with a name and nickname. Fill out the form.
-2. Come up with a room name and a limit on the number of participants.
-3. After joining the room, copy the link using the button. Send the invite link to your friends or colleagues. Once new participants have been successfully connected, you will see them on the screen.
-4. Turn on your microphone and video camera to communicate with your interlocutors.
-5. You can also share your screen to show content on your device.
+GitHub Actions запускает отдельные workflow для [приложения](.github/workflows/web.yml) и [лендинга](.github/workflows/landing.yml) при push и pull request в `main` или `dev`. Результаты сборки сохраняются в артефактах `virtually-web` и `virtually-landing`.
 
-## 📄 License
-The project is available under the MIT License. See the LICENSE file for details.
-
-<br/>
-Deviloped with ❤️ for easy video communication.
+Husky включается при `pnpm install`. Pre-commit запускает `lint-staged` для файлов, добавленных в коммит. Prettier форматирует файлы обоих проектов, а ESLint проверяет код лендинга.
