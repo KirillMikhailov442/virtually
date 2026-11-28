@@ -1,1 +1,1 @@
-export { LandingDocument } from "./landing-document";
+export { getLandingMetadata, LandingDocument } from "./landing-document";
