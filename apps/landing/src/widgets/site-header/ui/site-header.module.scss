@@ -1,0 +1,133 @@
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  border: 1px solid var(--chakra-colors-landing-line);
+  border-radius: 12px;
+  background: var(--chakra-colors-landing-surface);
+  color: var(--chakra-colors-landing-foreground);
+  box-shadow: 0 8px 24px rgb(120 50 0 / 15%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: url("/virtually-icon.svg") no-repeat center / contain;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: 112px 80px;
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.actions .signIn,
+.actions .start {
+  height: 40px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.actions .signIn {
+  inline-size: 72px;
+  color: var(--chakra-colors-landing-foreground);
+
+  &:hover {
+    background: var(--chakra-colors-landing-line);
+  }
+}
+
+.actions .start {
+  inline-size: 136px;
+  background: var(--chakra-colors-landing-accent);
+  color: #fff;
+
+  &:hover {
+    background: var(--chakra-colors-landing-accent-hover);
+  }
+}
+
+.mobileMenu {
+  display: none;
+}
+
+.menuTrigger {
+  color: var(--chakra-colors-landing-foreground);
+}
+
+.menuContent {
+  min-inline-size: 184px;
+  background: var(--chakra-colors-landing-surface);
+  color: var(--chakra-colors-landing-foreground);
+}
+
+@media (max-width: 960px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 9px 10px 9px 12px;
+  }
+
+  .nav,
+  .actions .signIn,
+  .actions .start {
+    display: none;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    gap: 7px;
+    font-size: 18px;
+  }
+
+  .mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .menuTrigger {
+    width: 36px;
+    min-width: 36px;
+  }
+}

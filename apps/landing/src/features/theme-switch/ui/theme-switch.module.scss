@@ -1,0 +1,37 @@
+.toggle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 6px;
+  color: var(--chakra-colors-landing-foreground);
+
+  &:hover {
+    background: var(--chakra-colors-landing-line);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sun {
+    display: none;
+  }
+
+  :global(.dark) & {
+    .moon {
+      display: none;
+    }
+
+    .sun {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .toggle {
+    width: 36px;
+    min-width: 36px;
+  }
+}

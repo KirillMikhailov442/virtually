@@ -1,0 +1,33 @@
+.switcher {
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--chakra-colors-landing-line);
+}
+
+.option {
+  height: 30px;
+  min-width: 42px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  color: var(--chakra-colors-landing-muted);
+  font-size: 14px;
+  font-weight: 500;
+
+  &[aria-current="page"],
+  &:hover {
+    background: var(--chakra-colors-landing-surface);
+    color: var(--chakra-colors-landing-foreground);
+  }
+
+  &[aria-current="page"] {
+    box-shadow: 0 1px 3px #0003;
+  }
+}
+
+@media (max-width: 420px) {
+  .option {
+    min-width: 35px;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
