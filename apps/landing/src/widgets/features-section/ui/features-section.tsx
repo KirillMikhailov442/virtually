@@ -2,6 +2,7 @@ import { Badge } from "@chakra-ui/react";
 
 import { FEATURES_ID } from "@shared/config";
 import type { FeatureSectionMessages } from "@shared/i18n";
+import { ScrollRevealSection } from "@shared/motion";
 
 import { ROOM_AVATAR_COLORS } from "../model/chat-preview.const";
 import { ChatPreview } from "./chat-preview";
@@ -17,8 +18,8 @@ const FEATURES_HEADING_ID = "features-heading";
 
 export function FeaturesSection({ messages, recordingLabel }: FeaturesSectionProps) {
   return (
-    <section aria-labelledby={FEATURES_HEADING_ID} className={styles.section} id={FEATURES_ID}>
-      <h2 className={styles.heading} id={FEATURES_HEADING_ID}>
+    <ScrollRevealSection className={styles.section} headingId={FEATURES_HEADING_ID} id={FEATURES_ID}>
+      <h2 className={styles.heading} data-scroll-reveal id={FEATURES_HEADING_ID}>
         {messages.heading}
       </h2>
       <div className={styles.grid}>
@@ -44,6 +45,6 @@ export function FeaturesSection({ messages, recordingLabel }: FeaturesSectionPro
           </div>
         </FeatureCard>
       </div>
-    </section>
+    </ScrollRevealSection>
   );
 }
