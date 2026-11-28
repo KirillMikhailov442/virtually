@@ -1,3 +1,5 @@
+import { Hero } from "@widgets/hero";
+
 import { TOP_ANCHOR } from "@shared/config";
 import { landingMessages, type Locale } from "@shared/i18n";
 
@@ -13,9 +15,10 @@ export function LandingPage({ locale }: LandingPageProps) {
   return (
     <div className={styles.page} id={TOP_ANCHOR.slice(1)}>
       <main className={styles.main}>
-        <div className={styles.container}>
-          <h1>{messages.heading}</h1>
-          <p>{messages.description}</p>
+        <div className={styles.heroFrame}>
+          <div className={styles.container}>
+            <Hero messages={messages} />
+          </div>
         </div>
       </main>
     </div>

@@ -7,6 +7,7 @@
     z-index: -1;
     grid-area: 1 / 1 / 3 / 2;
     border-radius: 0 0 24px 24px;
+    background: #ff9a2e url("/hero-background.webp") center top / cover no-repeat;
     content: "";
   }
 }
@@ -22,6 +23,11 @@
   grid-template-rows: subgrid;
 }
 
+.heroFrame {
+  overflow: clip;
+  border-radius: 0 0 24px 24px;
+}
+
 .container {
   width: 100%;
   max-width: 1200px;
@@ -30,6 +36,10 @@
 }
 
 @media (max-width: 600px) {
+  .page::before {
+    background-size: 100% 100%;
+  }
+
   .headerContainer {
     padding-top: 12px;
   }
