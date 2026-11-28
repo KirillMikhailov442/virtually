@@ -1,6 +1,7 @@
 import { FeaturesSection } from "@widgets/features-section";
 import { Hero } from "@widgets/hero";
 import { PlatformsSection } from "@widgets/platforms-section";
+import { SiteFooter } from "@widgets/site-footer";
 import { SiteHeader } from "@widgets/site-header";
 import { StartSection } from "@widgets/start-section";
 
@@ -35,6 +36,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           </div>
         </div>
       </main>
+      <SiteFooter contactLabel={messages.footerContact} />
     </div>
   );
 }

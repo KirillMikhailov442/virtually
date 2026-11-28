@@ -1,0 +1,35 @@
+.footer {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-inline: auto;
+  padding: 28px 24px 48px;
+  border-top: 1px solid var(--chakra-colors-landing-line);
+  color: var(--chakra-colors-landing-muted);
+  font-size: 14px;
+}
+
+.copyright {
+  font-size: inherit;
+}
+
+.footer .contact {
+  color: var(--chakra-colors-landing-foreground);
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    width: calc(100% - 28px);
+    padding: 22px 0 32px;
+  }
+}
