@@ -1,0 +1,74 @@
+.section {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(56px, 8vw, 104px) 24px clamp(56px, 7vw, 80px);
+  scroll-margin-top: 8px;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 5vw, 56px);
+  border-radius: 12px;
+  background: var(--chakra-colors-landing-accent);
+  color: #fff;
+}
+
+.copy {
+  flex: 1 1 25rem;
+  min-width: 0;
+}
+
+.heading {
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 12px;
+  color: #eaf1ff;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.panel .cta {
+  min-height: 48px;
+  padding-inline: 24px;
+  border-radius: 6px;
+  background: #fff;
+  color: #18181b;
+  font-size: 16px;
+  font-weight: 500;
+
+  &:hover {
+    background: #edf2ff;
+  }
+
+  &:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .panel .cta {
+    width: 100%;
+  }
+}

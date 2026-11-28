@@ -2,6 +2,7 @@ import { FeaturesSection } from "@widgets/features-section";
 import { Hero } from "@widgets/hero";
 import { PlatformsSection } from "@widgets/platforms-section";
 import { SiteHeader } from "@widgets/site-header";
+import { StartSection } from "@widgets/start-section";
 
 import { TOP_ANCHOR } from "@shared/config";
 import { landingMessages, type Locale } from "@shared/i18n";
@@ -30,6 +31,7 @@ export function LandingPage({ locale }: LandingPageProps) {
           <FeaturesSection messages={messages.featureSection} recordingLabel={messages.recording} />
           <div className={styles.ending}>
             <PlatformsSection messages={messages.platformsSection} />
+            <StartSection buttonLabel={messages.start} messages={messages.startSection} />
           </div>
         </div>
       </main>
