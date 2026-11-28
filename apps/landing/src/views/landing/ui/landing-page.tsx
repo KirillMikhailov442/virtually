@@ -1,5 +1,6 @@
 import { FeaturesSection } from "@widgets/features-section";
 import { Hero } from "@widgets/hero";
+import { PlatformsSection } from "@widgets/platforms-section";
 import { SiteHeader } from "@widgets/site-header";
 
 import { TOP_ANCHOR } from "@shared/config";
@@ -27,6 +28,9 @@ export function LandingPage({ locale }: LandingPageProps) {
         </div>
         <div>
           <FeaturesSection messages={messages.featureSection} recordingLabel={messages.recording} />
+          <div className={styles.ending}>
+            <PlatformsSection messages={messages.platformsSection} />
+          </div>
         </div>
       </main>
     </div>

@@ -1,0 +1,168 @@
+.section {
+  display: grid;
+  width: 100%;
+  max-width: 1200px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 56px);
+  margin-inline: auto;
+  padding: clamp(56px, 8vw, 104px) 24px 0;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.heading {
+  color: var(--chakra-colors-landing-foreground);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 420px;
+  margin-top: 20px;
+  color: var(--chakra-colors-landing-muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.list {
+  overflow: hidden;
+  border: 1px solid var(--chakra-colors-landing-line);
+  border-radius: 12px;
+  background: var(--chakra-colors-landing-surface);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  color: var(--chakra-colors-landing-foreground);
+
+  & + & {
+    border-top: 1px solid var(--chakra-colors-landing-line);
+  }
+}
+
+.icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--platform-color);
+  color: #14151a;
+}
+
+.row[data-platform="web"] {
+  --platform-color: #b9aee8;
+}
+
+.row[data-platform="macos"] {
+  --platform-color: #f5b05b;
+}
+
+.row[data-platform="windows"] {
+  --platform-color: #8ccdf7;
+}
+
+.row[data-platform="linux"] {
+  --platform-color: #86e36f;
+}
+
+.row[data-platform="ios"] {
+  --platform-color: #f98a80;
+}
+
+.row[data-platform="android"] {
+  --platform-color: #a7e6ba;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.detail {
+  margin-top: 3px;
+  color: var(--chakra-colors-landing-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.row .open {
+  min-height: 36px;
+  padding-inline: 14px;
+  border-radius: 6px;
+  background: var(--chakra-colors-landing-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+
+  &:hover {
+    background: var(--chakra-colors-landing-accent-hover);
+  }
+}
+
+.row .status {
+  padding: 5px 9px;
+  border: 1px solid var(--chakra-colors-landing-line);
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--chakra-colors-landing-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@media (max-width: 840px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heading {
+    max-width: 20ch;
+    text-wrap: initial;
+  }
+
+  .description {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-inline: 14px;
+  }
+
+  .row {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .icon {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 420px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 9px;
+  }
+
+  .row .open,
+  .row .status {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
