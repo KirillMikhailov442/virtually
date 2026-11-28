@@ -1,3 +1,4 @@
+import { FeaturesSection } from "@widgets/features-section";
 import { Hero } from "@widgets/hero";
 import { SiteHeader } from "@widgets/site-header";
 
@@ -23,6 +24,9 @@ export function LandingPage({ locale }: LandingPageProps) {
           <div className={styles.container}>
             <Hero messages={messages} />
           </div>
+        </div>
+        <div>
+          <FeaturesSection messages={messages.featureSection} recordingLabel={messages.recording} />
         </div>
       </main>
     </div>

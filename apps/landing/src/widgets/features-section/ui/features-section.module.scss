@@ -1,0 +1,247 @@
+.section {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(56px, 8vw, 104px) 24px 0;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.heading {
+  max-width: 720px;
+  color: var(--chakra-colors-landing-foreground);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 12px;
+  background: var(--feature-bg);
+  color: var(--feature-fg, #14151a);
+
+  &[data-feature="chat"] {
+    --feature-bg: #d9d2f7;
+    --feature-description: #2b2540;
+
+    grid-row: span 2;
+    gap: 32px;
+  }
+
+  &[data-feature="participants"] {
+    --feature-bg: #ffd9a8;
+    --feature-description: #3d2a10;
+  }
+
+  &[data-feature="recording"] {
+    --feature-bg: #ffc9c3;
+    --feature-description: #4a1a17;
+  }
+
+  :global(.dark) & {
+    --feature-fg: #faf5ff;
+
+    &[data-feature="chat"] {
+      --feature-bg: #332948;
+      --feature-description: #e6dcf9;
+    }
+
+    &[data-feature="participants"] {
+      --feature-bg: #49331f;
+      --feature-description: #ffe4c2;
+    }
+
+    &[data-feature="recording"] {
+      --feature-bg: #4a282c;
+      --feature-description: #ffdad5;
+    }
+  }
+}
+
+.cardTitle {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.cardDescription {
+  max-width: 480px;
+  margin-top: 10px;
+  color: var(--feature-description);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.chatPreview {
+  padding: clamp(12px, 2vw, 18px);
+  border-radius: 8px;
+  background: #111214;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.chatTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  border: 1px solid #2a2b30;
+  border-radius: 8px;
+  color: #aeb0b8;
+  font-size: 12px;
+
+  span {
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+
+  span:first-child {
+    background: #26272c;
+    color: #fff;
+  }
+}
+
+.chatList {
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.chatEntry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  & + & {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #26272c;
+  }
+
+  .avatar {
+    width: 32px;
+  }
+
+  p {
+    margin-top: 2px;
+    color: #c9cbd2;
+  }
+}
+
+.chatMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 7px;
+  font-weight: 500;
+
+  span:last-child {
+    color: #8b8d95;
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  &[data-avatar="rose"] {
+    background: #d98aa8;
+  }
+
+  &[data-avatar="green"] {
+    background: #86e36f;
+  }
+
+  &[data-avatar="lavender"] {
+    background: #b9aee8;
+  }
+
+  &[data-avatar="coral"] {
+    background: #f98a80;
+  }
+}
+
+.roomPreview,
+.roomAvatars,
+.recordingPreview {
+  display: flex;
+  align-items: center;
+}
+
+.roomPreview,
+.recordingPreview {
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.roomAvatars .avatar {
+  width: clamp(42px, 5vw, 48px);
+  border: 4px solid var(--feature-bg);
+}
+
+.roomAvatars .avatar + .avatar {
+  margin-inline-start: -14px;
+}
+
+.recordingPreview .recordingBadge {
+  padding: 6px 12px;
+  border: 2px solid #b3202b;
+  border-radius: 6px;
+  box-shadow: none;
+  color: #8f1520;
+  font-size: 14px;
+  font-weight: 600;
+
+  :global(.dark) & {
+    border-color: #ff8c93;
+    color: #ffbdc2;
+  }
+}
+
+.recordingDot {
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e5384a;
+}
+
+@media (max-width: 780px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .card[data-feature="chat"] {
+    grid-row: auto;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-inline: 14px;
+  }
+}
