@@ -7,6 +7,7 @@
     "build": "pnpm --filter @virtually/web build",
     "typecheck": "pnpm --filter @virtually/web typecheck",
     "dev:landing": "pnpm --filter @virtually/landing dev",
-    "build:landing": "pnpm --filter @virtually/landing build"
+    "build:landing": "pnpm --filter @virtually/landing build",
+    "build:pwa": "pnpm build && pnpm build:landing"
   }
 }

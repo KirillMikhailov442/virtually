@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --webpack --port 3000",
-    "build": "next build --webpack",
+    "build": "next build --webpack && node ../../scripts/build-pwa.mjs landing",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format:check": "prettier --check ."

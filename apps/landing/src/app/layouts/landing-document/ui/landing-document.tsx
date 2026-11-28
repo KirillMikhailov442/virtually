@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Script from "next/script";
 
 import "@fontsource-variable/inter/wght.css";
 
@@ -17,6 +18,7 @@ export function LandingDocument({ children, locale }: LandingDocumentProps) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>
+        {process.env.NODE_ENV === "production" && <Script src="/register-pwa.js" strategy="afterInteractive" />}
         <ThemeProvider>
           <ChakraProvider>{children}</ChakraProvider>
         </ThemeProvider>

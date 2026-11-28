@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Virtually — Website",
+  "short_name": "Virtually Site",
+  "description": "Explore Virtually and start a video call from any device.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#ff9a2e",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icons/virtually-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/virtually-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/virtually-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
