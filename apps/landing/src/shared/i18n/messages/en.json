@@ -1,0 +1,87 @@
+{
+  "title": "Virtually — Video calls on every screen",
+  "description": "Virtually works in the browser, on desktop and on your phone. Join a call from wherever you are.",
+  "socialImageAlt": "Virtually — video call preview on desktop and phone",
+  "navigation": "Main navigation",
+  "features": "Features",
+  "download": "Download",
+  "signIn": "Sign in",
+  "start": "Start a call",
+  "language": "Language",
+  "theme": "Switch theme",
+  "heading": "Video calls on every screen",
+  "downloadApp": "Download the app",
+  "recording": "Recording",
+  "meeting": "Navigating the path to success.",
+  "featureSection": {
+    "heading": "Everything a call needs in one place",
+    "chat": {
+      "title": "Chat beside the call",
+      "description": "Send questions and links without interrupting the speaker. Mention a teammate to bring them in."
+    },
+    "participants": {
+      "title": "See who is here",
+      "description": "A live participants list with names and companies, and quick actions on every tile."
+    },
+    "recording": {
+      "title": "Record in one tap",
+      "description": "A clear badge shows everyone that the call is being recorded, so nobody is surprised."
+    },
+    "roomLabel": "4 in the room",
+    "chatPreview": {
+      "chatTab": "Chat",
+      "participantsTab": "Participants 4",
+      "messages": {
+        "melody": {
+          "time": "4 mins ago",
+          "text": "Shared the plan for next week. Thoughts?"
+        },
+        "darrell": {
+          "time": "2 mins ago",
+          "text": "Looks good. Let's add the support team."
+        },
+        "esther": {
+          "time": "10 secs ago",
+          "text": "Who owns the follow-up?"
+        }
+      }
+    }
+  },
+  "platformsSection": {
+    "heading": "Get Virtually on every device",
+    "description": "Join from a link in your browser. Check availability for desktop and mobile apps below.",
+    "open": "Open",
+    "unavailable": "Unavailable",
+    "items": {
+      "web": {
+        "name": "Web",
+        "description": "Opens in your browser, nothing to install"
+      },
+      "macos": {
+        "name": "macOS",
+        "description": "Native app for Mac"
+      },
+      "windows": {
+        "name": "Windows",
+        "description": "Desktop app for Windows"
+      },
+      "linux": {
+        "name": "Linux",
+        "description": "Desktop app for Linux"
+      },
+      "ios": {
+        "name": "iOS",
+        "description": "App for iPhone and iPad"
+      },
+      "android": {
+        "name": "Android",
+        "description": "App for Android phones and tablets"
+      }
+    }
+  },
+  "startSection": {
+    "heading": "Start your first call",
+    "description": "Create a room and send the link."
+  },
+  "footerContact": "Contact"
+}

@@ -1,0 +1,5 @@
+/pnpm-lock.yaml
+/.next/
+/out/
+/next-env.d.ts
+/*.tsbuildinfo

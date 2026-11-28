@@ -1,0 +1,10 @@
+export {
+  CONTACT_URL,
+  FEATURES_ANCHOR,
+  FEATURES_ID,
+  PLATFORMS_ANCHOR,
+  PLATFORMS_ID,
+  PRODUCT_PATH,
+  SITE_NAME,
+  TOP_ANCHOR,
+} from "./site.const";

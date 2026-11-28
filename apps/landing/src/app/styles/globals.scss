@@ -1,0 +1,19 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--chakra-colors-bg);
+  color: var(--chakra-colors-landing-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--chakra-colors-landing-accent);
+  outline-offset: 3px;
+}

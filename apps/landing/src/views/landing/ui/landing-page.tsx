@@ -1,0 +1,23 @@
+import { TOP_ANCHOR } from "@shared/config";
+import { landingMessages, type Locale } from "@shared/i18n";
+
+import styles from "./landing-page.module.scss";
+
+interface LandingPageProps {
+  locale: Locale;
+}
+
+export function LandingPage({ locale }: LandingPageProps) {
+  const messages = landingMessages[locale];
+
+  return (
+    <div className={styles.page} id={TOP_ANCHOR.slice(1)}>
+      <main className={styles.main}>
+        <div className={styles.container}>
+          <h1>{messages.heading}</h1>
+          <p>{messages.description}</p>
+        </div>
+      </main>
+    </div>
+  );
+}
