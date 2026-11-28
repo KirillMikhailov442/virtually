@@ -12,3 +12,4 @@ next-env.d.ts
 *-debug.log*
 .DS_Store
 .idea/
+.husky/_/

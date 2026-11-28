@@ -8,6 +8,12 @@
     "typecheck": "pnpm --filter @virtually/web typecheck",
     "dev:landing": "pnpm --filter @virtually/landing dev",
     "build:landing": "pnpm --filter @virtually/landing build",
-    "build:pwa": "pnpm build && pnpm build:landing"
+    "build:pwa": "pnpm build && pnpm build:landing",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10"
   }
 }

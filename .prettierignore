@@ -1,4 +1,7 @@
-# Ignore all HTML files
-**/*.html
-# Ignore a specific folder
-node_modules/
+/pnpm-lock.yaml
+/old/
+**/dist/
+**/.next/
+**/out/
+**/next-env.d.ts
+**/*.tsbuildinfo
