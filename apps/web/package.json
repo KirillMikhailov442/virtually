@@ -12,14 +12,18 @@
     "@chakra-ui/react": "^3.38.0",
     "@emotion/react": "^11.14.0",
     "@fontsource-variable/inter": "^5.3.2",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-router": "^1.171.0",
     "clsx": "^2.1.1",
     "jotai": "^3.1.0",
     "lucide-react": "^1.94.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@acusti/vite-plugin-svg-react": "^0.7.0",
+    "@tanstack/router-plugin": "^1.170.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
