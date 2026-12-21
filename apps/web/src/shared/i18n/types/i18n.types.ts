@@ -1,0 +1,30 @@
+export interface ITranslations {
+  langName: string
+  themeDark: string
+  themeLight: string
+  themeSystem: string
+  profileMenuLabel: string
+  profileLanguage: string
+  profileTheme: string
+  profileLogout: string
+  newCallTitle: string
+  newCallSubtitle: string
+  createCall: string
+  schedule: string
+  callsEmptyTitle: string
+  callsEmptyDescription: string
+  joinTitle: string
+  joinCodeLabel: string
+  joinCodePlaceholder: string
+  join: string
+  rowActionsLabel: string
+  goTo: string
+  share: string
+  historyLabel: string
+  colName: string
+  colDate: string
+  colFrom: string
+  colTo: string
+  colDuration: string
+  colParticipants: string
+}
