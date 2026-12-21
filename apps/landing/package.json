@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node ../../scripts/dev-landing.mjs",
     "build": "next build && node ../../scripts/build-pwa.mjs landing",
+    "preview": "node ../../scripts/preview.mjs landing",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format:check": "prettier --check ."
