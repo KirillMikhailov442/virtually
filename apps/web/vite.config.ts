@@ -1,4 +1,5 @@
 import svgReact from '@acusti/vite-plugin-svg-react'
+import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
@@ -14,7 +15,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: '/app/',
-    plugins: [react(), svgReact()],
+    plugins: [tanstackRouter(), react(), svgReact()],
     resolve: {
       tsconfigPaths: true,
     },

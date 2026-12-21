@@ -1,5 +1,7 @@
-import { DashboardPage } from '@pages/dashboard'
+import { RouterProvider } from '@tanstack/react-router'
+
+import { router } from './routing/router'
 
 export const App = () => {
-  return <DashboardPage />
+  return <RouterProvider router={router} />
 }

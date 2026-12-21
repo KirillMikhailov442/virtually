@@ -1,11 +1,8 @@
 import clsx from 'clsx'
 import { Avatar, AvatarGroup, Box } from '@chakra-ui/react'
-import { Video } from 'lucide-react'
 import { useLocale, useTranslations } from '@shared/i18n'
+import { formatCallDate, type ICallRecord } from '@entities/call'
 
-import { CALLS } from '../../model/calls.const'
-import { formatCallDate } from '../../lib/format-call-date'
-import { EmptyCalls } from '../empty-calls'
 import { RowActionsMenu } from '../row-actions-menu'
 import s from './calls-table.module.scss'
 
@@ -13,36 +10,13 @@ const MAX_AVATARS = 4
 
 const AVATAR_PALETTES = ['purple', 'orange', 'red', 'green', 'blue', 'teal', 'pink', 'cyan'] as const
 
-export const CallsTable = () => {
+interface CallsTableProps {
+  calls: readonly ICallRecord[]
+}
+
+export const CallsTable = ({ calls }: CallsTableProps) => {
   const t = useTranslations()
   const { locale } = useLocale()
-  const calls = CALLS[locale]
-
-  if (calls.length === 0) {
-    return (
-      <EmptyCalls
-        illustration={<Video size={48} strokeWidth={1.75} />}
-        title={t.callsEmptyTitle}
-        description={t.callsEmptyDescription}
-        action={
-          <Box
-            as="button"
-            height="var(--v-control)"
-            paddingInline="20px"
-            borderRadius="var(--v-radius-control)"
-            fontWeight="600"
-            fontSize="15px"
-            whiteSpace="nowrap"
-            bg="app.accent"
-            color="app.onAccent"
-            _hover={{ bg: 'app.accentHover' }}
-          >
-            {t.createCall}
-          </Box>
-        }
-      />
-    )
-  }
 
   return (
     <Box as="section" role="table" aria-label={t.historyLabel} className={s.table}>

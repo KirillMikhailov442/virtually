@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter'
 import { App } from './App'
-import { ChakraProvider, ThemeProvider } from './providers'
+import { ChakraProvider, QueryProvider, ThemeProvider } from './providers'
 import { registerServiceWorker } from './register-service-worker'
 import './styles/global.scss'
 
@@ -16,7 +16,9 @@ createRoot(root).render(
   <StrictMode>
     <ThemeProvider>
       <ChakraProvider>
-        <App />
+        <QueryProvider>
+          <App />
+        </QueryProvider>
       </ChakraProvider>
     </ThemeProvider>
   </StrictMode>,
