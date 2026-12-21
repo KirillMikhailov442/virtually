@@ -26,5 +26,8 @@
   "colFrom": "Start",
   "colTo": "End",
   "colDuration": "Duration",
-  "colParticipants": "Participants"
+  "colParticipants": "Participants",
+  "errorTitle": "Failed to load the page",
+  "errorDescription": "Something went wrong. Please try again.",
+  "errorRetry": "Retry"
 }

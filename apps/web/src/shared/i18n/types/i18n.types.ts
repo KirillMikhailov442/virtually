@@ -27,4 +27,7 @@ export interface ITranslations {
   colTo: string
   colDuration: string
   colParticipants: string
+  errorTitle: string
+  errorDescription: string
+  errorRetry: string
 }

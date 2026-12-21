@@ -26,5 +26,8 @@
   "colFrom": "Начало",
   "colTo": "Конец",
   "colDuration": "Длительность",
-  "colParticipants": "Участники"
+  "colParticipants": "Участники",
+  "errorTitle": "Не удалось загрузить страницу",
+  "errorDescription": "Что-то пошло не так. Попробуйте ещё раз.",
+  "errorRetry": "Повторить"
 }
