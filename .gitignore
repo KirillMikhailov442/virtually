@@ -2,6 +2,7 @@ node_modules/
 dist/
 .next/
 out/
+.turbo/
 coverage/
 old/
 *.tsbuildinfo
