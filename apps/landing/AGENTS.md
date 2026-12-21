@@ -10,7 +10,7 @@ This directory contains the statically exported Virtually landing page.
 - Next.js App Router with static export
 - pnpm
 - Chakra UI and SCSS modules
-- Jotai for application state that needs a shared model
+- Jotai for shared UI state that is not server data or URL state
 - Conventional Commits for Git
 
 ## Agent Communication
@@ -66,7 +66,7 @@ For `entities`, `features`, `widgets`, and `pages`:
 ├── ui/
 ├── model/
 │   ├── <name>.const.ts
-│   └── <name>.model.ts
+│   └── <name>.atoms.ts
 ├── types/
 │   ├── <name>.types.ts
 │   └── index.ts
@@ -123,28 +123,9 @@ Never bypass these import-depth rules.
 
 ## State Management
 
-Use Jotai with singleton model classes.
-
-### Model Rules
-
-- Constants go into `<name>.const.ts`.
-- Model classes are singletons by default.
-- Prefix the class with `_`.
-- Export the ready-to-use singleton without the prefix.
-
-Example:
-
-```typescript
-class _MainModel {
-  // atoms and methods
-}
-export const MainModel = new _MainModel();
-```
-
-- Models contain the public atoms and the methods responsible for local state management.
-- Hooks in `hooks/` connect components to models using `useAtom`.
-- Export the model instance, constants, and public hooks through `index.ts`.
-- Do not create atoms outside model classes.
+Shared UI state follows the global `jotai-state` skill: plain Jotai atoms in
+`model/*.atoms.ts`, components connect through hooks with read/write split.
+No singleton model classes, no atoms outside `model/` files.
 
 ## Routing
 
@@ -169,7 +150,7 @@ The following are strictly prohibited:
 - Direct DOM manipulation; use refs and React abstractions.
 - Hardcoded URLs or secrets.
 - Ignoring error handling.
-- Creating Jotai atoms outside model classes.
+- Creating Jotai atoms outside `model/` files.
 - Unimplemented placeholders such as `TODO: implement later`.
 - Violating ESLint or TypeScript rules.
 - Adding public exports without updating the corresponding `index.ts`.
