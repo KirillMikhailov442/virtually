@@ -3,7 +3,7 @@ import type { Locale } from '@shared/i18n'
 import { CALLS } from '../model/calls.const'
 import type { ICallRecord } from '../types'
 
-const MOCK_LATENCY_MS = 400
+const MOCK_LATENCY_MS = 3000
 
 export const fetchCalls = (locale: Locale, signal?: AbortSignal): Promise<readonly ICallRecord[]> => {
   return new Promise((resolve, reject) => {
