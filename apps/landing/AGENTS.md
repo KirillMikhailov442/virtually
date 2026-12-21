@@ -146,6 +146,8 @@ No singleton model classes, no atoms outside `model/` files.
 The following are strictly prohibited:
 
 - `any`.
+- Comments in code — no `//`, `/* */`, or JSDoc, in any language. Code must
+  explain itself; complexity is a refactoring signal, not a comment.
 - Imports deeper than the allowed depth.
 - Direct DOM manipulation; use refs and React abstractions.
 - Hardcoded URLs or secrets.

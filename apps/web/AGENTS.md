@@ -16,6 +16,14 @@ account, calls dashboard).
 - SCSS modules for composition styles, imported as `import s from "./x.module.scss"`
 - Conventional Commits for Git
 
+## No Comments in Code
+
+Never write comments in code — no `//`, `/* */`, or JSDoc, in any language.
+Code must explain itself: expressive names, small functions, clear structure.
+If something is hard to name or too tricky to leave uncommented, that is a
+refactoring signal, not a comment. This applies to TypeScript, SCSS, configs,
+and scripts.
+
 ## Feature-Sliced Design
 
 The project follows FSD with layer aliases (never a generic `@`):

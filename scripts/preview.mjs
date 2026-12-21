@@ -29,7 +29,7 @@ if (directory === undefined) {
 try {
   process.loadEnvFile(fileURLToPath(new URL("../../.env", import.meta.url)));
 } catch {
-  // a missing root .env is fine — the default port applies
+  process.env[`${target.toUpperCase()}_PREVIEW_PORT`] ??= DEFAULT_PORTS[target];
 }
 
 const port =

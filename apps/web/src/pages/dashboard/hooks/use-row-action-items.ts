@@ -21,7 +21,6 @@ export const useRowActionItems = (callId: string): readonly IRowActionView[] => 
       label: t.share,
       icon: Share2,
       onSelect: () => {
-        // clipboard is unavailable in insecure contexts — silent fallback is fine
         void navigator.clipboard.writeText(getCallUrl(callId)).catch(() => undefined)
       },
     },

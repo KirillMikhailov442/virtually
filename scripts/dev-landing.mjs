@@ -7,11 +7,10 @@ const DEFAULT_PORT = "3000";
 try {
   process.loadEnvFile(fileURLToPath(new URL("../../.env", import.meta.url)));
 } catch {
-  // a missing root .env is fine — the default port applies
+  process.env.LANDING_DEV_PORT ??= DEFAULT_PORT;
 }
 
 const port = process.env.LANDING_DEV_PORT ?? DEFAULT_PORT;
-// next is resolvable from the landing package (pnpm workspace), not from the repo root
 const require = createRequire(
   new URL("../apps/landing/package.json", import.meta.url),
 );

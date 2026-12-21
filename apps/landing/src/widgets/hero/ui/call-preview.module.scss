@@ -232,7 +232,6 @@
   }
 }
 
-// Hide the first frame before hydration only when the entrance can run.
 @media (width > 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .desktop,
   .phone {
