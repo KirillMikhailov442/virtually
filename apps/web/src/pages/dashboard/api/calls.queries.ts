@@ -7,5 +7,4 @@ export const callsQueryOptions = (locale: Locale) =>
   queryOptions({
     queryKey: CALL_QUERY_KEYS.list(locale),
     queryFn: ({ signal }) => fetchCalls(locale, signal),
-    staleTime: 30_000,
   })
