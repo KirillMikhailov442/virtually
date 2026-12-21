@@ -15,7 +15,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: '/app/',
-    plugins: [tanstackRouter(), react(), svgReact()],
+    plugins: [
+      tanstackRouter({
+        routesDirectory: './src/app/routes',
+      }),
+      react(),
+      svgReact(),
+    ],
     resolve: {
       tsconfigPaths: true,
     },

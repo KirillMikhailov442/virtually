@@ -1,2 +1,2 @@
-export { PageError } from './page-error'
-export { PageSkeleton } from './page-skeleton'
+export { RouteError } from './route-error'
+export { RoutePending } from './route-pending'
