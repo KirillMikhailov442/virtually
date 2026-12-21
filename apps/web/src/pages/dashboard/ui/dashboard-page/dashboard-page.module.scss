@@ -1,0 +1,30 @@
+.root {
+  min-height: 100vh;
+}
+
+.main {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cardsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding: 20px;
+  }
+}

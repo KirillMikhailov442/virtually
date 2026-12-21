@@ -1,0 +1,38 @@
+.card {
+  background: var(--chakra-colors-app-card);
+  border-radius: var(--v-radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.joinRow {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+
+.codeLabel {
+  color: var(--chakra-colors-app-muted);
+}
+
+.codeInput {
+  min-width: 0;
+  width: 100%;
+  height: var(--v-control);
+  box-sizing: border-box;
+  border: 1px solid var(--chakra-colors-app-outline);
+  border-radius: var(--v-radius-control);
+  background: var(--chakra-colors-app-field);
+  color: var(--chakra-colors-app-fg);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+
+  &::placeholder {
+    color: var(--chakra-colors-app-muted);
+  }
+}

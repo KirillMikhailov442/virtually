@@ -1,5 +1,5 @@
-import { HomePage } from '@/pages/home'
+import { DashboardPage } from '@pages/dashboard'
 
-export function App() {
-  return <HomePage />
+export const App = () => {
+  return <DashboardPage />
 }

@@ -1,0 +1,16 @@
+.card {
+  background: var(--chakra-colors-app-card);
+  border-radius: var(--v-radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
