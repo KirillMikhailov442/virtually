@@ -1,0 +1,4 @@
+export const CALL_QUERY_KEYS = {
+  all: ['calls'] as const,
+  list: (locale: string) => [...CALL_QUERY_KEYS.all, 'list', locale] as const,
+} as const
