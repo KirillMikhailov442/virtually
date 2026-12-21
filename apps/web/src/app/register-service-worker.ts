@@ -1,4 +1,4 @@
-export function registerServiceWorker() {
+export const registerServiceWorker = () => {
   if (import.meta.env.DEV || !('serviceWorker' in navigator)) {
     return
   }
