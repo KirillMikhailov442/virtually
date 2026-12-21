@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#18181b" />
+    <script>
+      // Applies the saved theme class before paint to avoid a wrong-theme flash.
+      // Storage key and default must stay in sync with shared/theme/theme.const.ts;
+      // atomWithStorage stores the value as JSON, so parse before use.
+      var root = document.documentElement
+      var raw = null
+      try {
+        raw = JSON.parse(localStorage.getItem('virtually:theme'))
+      } catch (e) {
+        raw = null
+      }
+      var theme = raw === 'dark' || raw === 'light' || raw === 'system' ? raw : 'system'
+      if (theme === 'system') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+      root.className = theme
+    </script>
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%favicon.ico" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />

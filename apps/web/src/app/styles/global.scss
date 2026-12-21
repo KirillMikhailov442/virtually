@@ -1,6 +1,15 @@
 :root {
-  font-family: system-ui, sans-serif;
-  color-scheme: light dark;
+  color-scheme: light;
+
+  --v-control: 44px;
+  --v-radius-card: 24px;
+  --v-radius-control: 8px;
+  --v-radius-menu: 14px;
+  --v-radius-badge: 99px;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
