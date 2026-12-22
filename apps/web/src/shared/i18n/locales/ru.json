@@ -1,33 +1,74 @@
 {
-  "langName": "Русский",
-  "themeDark": "Тёмная",
-  "themeLight": "Светлая",
-  "themeSystem": "Системная",
-  "profileMenuLabel": "Меню профиля",
-  "profileLanguage": "Язык",
-  "profileTheme": "Тема",
-  "profileLogout": "Выйти из аккаунта",
-  "newCallTitle": "Новый звонок",
-  "newCallSubtitle": "Начните сейчас или запланируйте на потом",
-  "createCall": "Создать звонок",
-  "schedule": "Запланировать",
-  "callsEmptyTitle": "Звонков пока нет",
-  "callsEmptyDescription": "Создайте первый звонок или поделитесь ссылкой на существующий",
-  "joinTitle": "Войти в звонок",
-  "joinCodeLabel": "Ссылка или код приглашения",
-  "joinCodePlaceholder": "abc-defg-hij",
-  "join": "Войти",
-  "rowActionsLabel": "Действия",
-  "goTo": "Перейти",
-  "share": "Поделиться",
-  "historyLabel": "История звонков",
-  "colName": "Название",
-  "colDate": "Дата",
-  "colFrom": "Начало",
-  "colTo": "Конец",
-  "colDuration": "Длительность",
-  "colParticipants": "Участники",
-  "errorTitle": "Не удалось загрузить страницу",
-  "errorDescription": "Что-то пошло не так. Попробуйте ещё раз.",
-  "errorRetry": "Повторить"
+  "locale": {
+    "name": "Русский"
+  },
+  "theme": {
+    "dark": "Тёмная",
+    "light": "Светлая",
+    "system": "Системная"
+  },
+  "profile": {
+    "menuLabel": "Меню профиля",
+    "language": "Язык",
+    "theme": "Тема",
+    "logout": "Выйти из аккаунта"
+  },
+  "newCall": {
+    "title": "Новый звонок",
+    "subtitle": "Начните сейчас или запланируйте на потом",
+    "create": "Создать звонок",
+    "schedule": "Запланировать"
+  },
+  "join": {
+    "title": "Войти в звонок",
+    "codeLabel": "Ссылка или код приглашения",
+    "codePlaceholder": "abc-defg-hij",
+    "action": "Войти"
+  },
+  "calls": {
+    "emptyTitle": "Звонков пока нет",
+    "emptyDescription": "Создайте первый звонок или поделитесь ссылкой на существующий",
+    "history": "История звонков",
+    "table": {
+      "name": "Название",
+      "date": "Дата",
+      "from": "Начало",
+      "to": "Конец",
+      "duration": "Длительность",
+      "participants": "Участники"
+    }
+  },
+  "rowActions": {
+    "label": "Действия",
+    "goTo": "Перейти",
+    "share": "Поделиться"
+  },
+  "lobby": {
+    "accessTitle": "Разрешите доступ к камере и микрофону",
+    "accessDescription": "Чтобы вас видели и слышали, нужно ваше разрешение",
+    "allowAccess": "Разрешить доступ",
+    "mic": "Микрофон",
+    "camera": "Камера",
+    "deviceNoAccess": "Нет доступа",
+    "deviceOn": "Готов",
+    "deviceOff": "Выключен",
+    "micOnLabel": "Микрофон включён",
+    "micOffLabel": "Микрофон выключен",
+    "cameraOnLabel": "Камера включена",
+    "cameraOffLabel": "Камера выключена",
+    "today": "Сегодня",
+    "inCall": "Уже в звонке: {{count}}",
+    "passwordLabel": "Пароль звонка",
+    "passwordPlaceholder": "Введите пароль",
+    "passwordHint": "Пароль указан в приглашении организатора",
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль",
+    "join": "Присоединиться",
+    "joining": "Подключение…"
+  },
+  "errors": {
+    "title": "Не удалось загрузить страницу",
+    "description": "Что-то пошло не так. Попробуйте ещё раз.",
+    "retry": "Повторить"
+  }
 }

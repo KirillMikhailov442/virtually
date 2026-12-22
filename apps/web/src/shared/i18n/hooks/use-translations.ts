@@ -1,14 +1,8 @@
-import { useAtomValue } from 'jotai'
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
-import enJson from '../locales/en.json'
-import ruJson from '../locales/ru.json'
-import { localeAtom } from '../model/lang.atoms'
-import { Locale } from '../model/locales.const'
-import type { ITranslations } from '../types'
+export const useTranslations = (): TFunction => {
+  const { t } = useTranslation();
 
-const DICTIONARIES: Record<Locale, ITranslations> = { [Locale.Ru]: ruJson, [Locale.En]: enJson }
-
-export const useTranslations = (): ITranslations => {
-  const locale = useAtomValue(localeAtom)
-  return DICTIONARIES[locale]
-}
+  return t;
+};

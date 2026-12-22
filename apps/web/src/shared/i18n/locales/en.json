@@ -1,33 +1,74 @@
 {
-  "langName": "English",
-  "themeDark": "Dark",
-  "themeLight": "Light",
-  "themeSystem": "System",
-  "profileMenuLabel": "Profile menu",
-  "profileLanguage": "Language",
-  "profileTheme": "Theme",
-  "profileLogout": "Sign out",
-  "newCallTitle": "New call",
-  "newCallSubtitle": "Start now or schedule for later",
-  "createCall": "Create call",
-  "schedule": "Schedule",
-  "callsEmptyTitle": "No calls yet",
-  "callsEmptyDescription": "Create your first call or share a link to an existing one",
-  "joinTitle": "Join a call",
-  "joinCodeLabel": "Invite link or code",
-  "joinCodePlaceholder": "abc-defg-hij",
-  "join": "Join",
-  "rowActionsLabel": "Actions",
-  "goTo": "Open",
-  "share": "Share",
-  "historyLabel": "Call history",
-  "colName": "Title",
-  "colDate": "Date",
-  "colFrom": "Start",
-  "colTo": "End",
-  "colDuration": "Duration",
-  "colParticipants": "Participants",
-  "errorTitle": "Failed to load the page",
-  "errorDescription": "Something went wrong. Please try again.",
-  "errorRetry": "Retry"
+  "locale": {
+    "name": "English"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System"
+  },
+  "profile": {
+    "menuLabel": "Profile menu",
+    "language": "Language",
+    "theme": "Theme",
+    "logout": "Sign out"
+  },
+  "newCall": {
+    "title": "New call",
+    "subtitle": "Start now or schedule for later",
+    "create": "Create call",
+    "schedule": "Schedule"
+  },
+  "join": {
+    "title": "Join a call",
+    "codeLabel": "Invite link or code",
+    "codePlaceholder": "abc-defg-hij",
+    "action": "Join"
+  },
+  "calls": {
+    "emptyTitle": "No calls yet",
+    "emptyDescription": "Create your first call or share a link to an existing one",
+    "history": "Call history",
+    "table": {
+      "name": "Title",
+      "date": "Date",
+      "from": "Start",
+      "to": "End",
+      "duration": "Duration",
+      "participants": "Participants"
+    }
+  },
+  "rowActions": {
+    "label": "Actions",
+    "goTo": "Open",
+    "share": "Share"
+  },
+  "lobby": {
+    "accessTitle": "Allow camera and microphone access",
+    "accessDescription": "We need your permission so others can see and hear you",
+    "allowAccess": "Allow access",
+    "mic": "Microphone",
+    "camera": "Camera",
+    "deviceNoAccess": "No access",
+    "deviceOn": "Ready",
+    "deviceOff": "Off",
+    "micOnLabel": "Microphone on",
+    "micOffLabel": "Microphone off",
+    "cameraOnLabel": "Camera on",
+    "cameraOffLabel": "Camera off",
+    "today": "Today",
+    "inCall": "Already in the call: {{count}}",
+    "passwordLabel": "Call password",
+    "passwordPlaceholder": "Enter password",
+    "passwordHint": "The password is in the organizer's invitation",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "join": "Join",
+    "joining": "Joining…"
+  },
+  "errors": {
+    "title": "Failed to load the page",
+    "description": "Something went wrong. Please try again.",
+    "retry": "Retry"
+  }
 }
