@@ -1,27 +1,20 @@
-import svgReact from '@acusti/vite-plugin-svg-react'
-import { tanstackRouter } from '@tanstack/router-plugin/vite'
-import react from '@vitejs/plugin-react'
-import { fileURLToPath } from 'node:url'
-import { defineConfig, loadEnv } from 'vite'
+import { fileURLToPath } from 'node:url';
+import svgReact from '@acusti/vite-plugin-svg-react';
+import react from '@vitejs/plugin-react';
+import { defineConfig, loadEnv } from 'vite';
 
-const rootEnvDir = fileURLToPath(new URL('../../', import.meta.url))
+const rootEnvDir = fileURLToPath(new URL('../../', import.meta.url));
 
-const envPort = (name: string | undefined, fallback: number): number => Number(name) || fallback
+const envPort = (name: string | undefined, fallback: number): number => Number(name) || fallback;
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, rootEnvDir, '')
-  const devPort = envPort(process.env.WEB_DEV_PORT ?? env.WEB_DEV_PORT, 5173)
-  const previewPort = envPort(process.env.WEB_PREVIEW_PORT ?? env.WEB_PREVIEW_PORT, 4173)
+  const env = loadEnv(mode, rootEnvDir, '');
+  const devPort = envPort(process.env.WEB_DEV_PORT ?? env.WEB_DEV_PORT, 5173);
+  const previewPort = envPort(process.env.WEB_PREVIEW_PORT ?? env.WEB_PREVIEW_PORT, 4173);
 
   return {
     base: '/app/',
-    plugins: [
-      tanstackRouter({
-        routesDirectory: './src/app/routes',
-      }),
-      react(),
-      svgReact(),
-    ],
+    plugins: [react(), svgReact()],
     resolve: {
       tsconfigPaths: true,
     },
@@ -31,5 +24,5 @@ export default defineConfig(({ mode }) => {
     preview: {
       port: previewPort,
     },
-  }
-})
+  };
+});
