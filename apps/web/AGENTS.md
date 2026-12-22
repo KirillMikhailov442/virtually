@@ -11,9 +11,14 @@ account, calls dashboard).
 - Vite with base `/app/`
 - pnpm workspace
 - Chakra UI v3 (`createSystem` in `src/shared/theme`)
-- Jotai for shared UI state (default store; no `<Provider>` unless a vanilla
-  store is required)
+- Jotai for shared UI state (default store; no `<Provider>` unless a vanilla store is required)
+- i18next + react-i18next in `src/shared/i18n` (typed dot-path keys, `TFunction` from `useTranslations`; locale state in a Jotai atom)
 - SCSS modules for composition styles, imported as `import s from "./x.module.scss"`
+- Breakpoints from the mixins in `src/app/styles/_breakpoints.scss` — no raw px
+  in `@media` (global `fsd-slice` skill, `rules/breakpoints.md`)
+- Code-based TanStack Router routes in `src/app/routing/` (`createRoute`, paths
+  from `RoutePath` in `@shared/config`; no router vite plugin, no
+  `routeTree.gen.ts`)
 - Conventional Commits for Git
 
 ## No Comments in Code
@@ -23,6 +28,12 @@ Code must explain itself: expressive names, small functions, clear structure.
 If something is hard to name or too tricky to leave uncommented, that is a
 refactoring signal, not a comment. This applies to TypeScript, SCSS, configs,
 and scripts.
+
+## Lint and Formatting
+
+- Follow the global `lint-config` skill for ESLint and Prettier setup: custom
+  FSD checks live in `packages/eslint-config`, `.prettierrc` is per-app with
+  `printWidth: 120`. Run `pnpm lint` and `format:check` alongside typecheck.
 
 ## Feature-Sliced Design
 
