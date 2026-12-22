@@ -1,5 +1,12 @@
 {
   "name": "@virtually/landing",
+  "contributors": [
+    {
+      "name": "Mikhailov Kirill",
+      "email": "mikhailovkirill342@gmail.com"
+    }
+  ],
+  "description": "Marketing landing page for Virtually",
   "private": true,
   "type": "module",
   "scripts": {
