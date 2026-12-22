@@ -1,3 +1,4 @@
 export const RoutePath = {
   Dashboard: '/',
-} as const
+  Lobby: '/lobby/$callId',
+} as const;

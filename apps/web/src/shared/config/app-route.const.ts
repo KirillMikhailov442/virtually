@@ -1,5 +1,6 @@
-import { RoutePath } from './route-path.const'
+import { RoutePath } from './route-path.const';
 
 export const AppRoute = {
   Dashboard: RoutePath.Dashboard,
-} as const
+  Lobby: RoutePath.Lobby,
+} as const;
