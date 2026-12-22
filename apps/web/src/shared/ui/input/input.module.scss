@@ -1,0 +1,35 @@
+.wrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: var(--v-control);
+  box-sizing: border-box;
+  border: 1px solid var(--chakra-colors-app-outline);
+  border-radius: var(--v-radius-control);
+  background: var(--chakra-colors-app-field);
+  color: var(--chakra-colors-app-fg);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+
+  &::placeholder {
+    color: var(--chakra-colors-app-muted);
+  }
+}
+
+.inputTrailing {
+  padding-right: 48px;
+}
+
+.trailing {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
