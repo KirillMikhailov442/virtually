@@ -1,0 +1,36 @@
+.root {
+  min-height: 100vh;
+}
+
+.main {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.logo {
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cardsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+@include breakpoint-down(tablet) {
+  .main {
+    padding: 20px;
+  }
+
+  .cardsRow {
+    gap: 16px;
+  }
+}

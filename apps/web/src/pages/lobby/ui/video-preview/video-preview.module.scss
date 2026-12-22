@@ -1,0 +1,79 @@
+.preview {
+  background: var(--chakra-colors-app-card);
+  border-radius: var(--v-radius-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  overflow: hidden;
+  flex: 1 1 560px;
+  min-height: 520px;
+  min-width: 0;
+}
+
+.request {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 480px;
+}
+
+.requestDescription {
+  max-width: 360px;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 40px;
+}
+
+.badge {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1;
+  padding: 8px 16px;
+  border-radius: var(--v-radius-badge);
+  background: #b0a7dc;
+  color: var(--chakra-colors-app-badgeFg);
+  font-size: 14px;
+}
+
+.toggles {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+}
+
+.toggle {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--chakra-colors-app-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chakra-colors-app-fg);
+}
+
+.toggleOff {
+  color: var(--chakra-colors-app-danger);
+}
