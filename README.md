@@ -31,4 +31,12 @@ SITE_ORIGIN=https://example.com pnpm build:pwa
 
 GitHub Actions запускает отдельные workflow для [приложения](.github/workflows/web.yml) и [лендинга](.github/workflows/landing.yml) при push и pull request в `main` или `dev`. Результаты сборки сохраняются в артефактах `virtually-web` и `virtually-landing`.
 
-Husky включается при `pnpm install`. Pre-commit запускает `lint-staged` для файлов, добавленных в коммит. Prettier форматирует файлы обоих проектов, а ESLint проверяет код лендинга.
+Husky включается при `pnpm install`. Pre-commit запускает `lint-staged` для файлов, добавленных в коммит. Prettier форматирует файлы обоих проектов, а ESLint проверяет код обоих приложений (`pnpm lint` в `apps/web` и `apps/landing`).
+
+## Инструменты линтинга
+
+Общие самописные проверки живут в `packages/eslint-config` (`@virtually/eslint-config`): фабрики `fsdLayers`, `fsdBarrels`, `fsdWorkspace`, `noRestrictedImports` — ограничение слоёв FSD, публичных папок и бочек. Конфиги приложений подключают их и задают только правила готовых плагинов.
+
+У каждого приложения свой `.prettierrc` (у лендинга двойные кавычки, у web одинарные) с `printWidth: 120` и сортировкой импортов через `@ianvs/prettier-plugin-sort-imports` по группам FSD-слоёв.
+
+Для нового приложения берите конфиг по образцу `apps/web/eslint.config.js`; подробные правила — в глобальном скилле `lint-config`.

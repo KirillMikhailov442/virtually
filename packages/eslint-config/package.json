@@ -1,0 +1,22 @@
+{
+  "name": "@virtually/eslint-config",
+  "contributors": [
+    {
+      "name": "Mikhailov Kirill",
+      "email": "mikhailovkirill342@gmail.com"
+    }
+  ],
+  "description": "Shared ESLint config for Virtually apps",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "devDependencies": {
+    "eslint": "^10.13.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  }
+}

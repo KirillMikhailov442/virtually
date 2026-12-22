@@ -25,6 +25,7 @@ This directory contains the statically exported Virtually landing page.
 ## General Development Rules
 
 - Follow Feature-Sliced Design strictly.
+- Follow the global `lint-config` skill for ESLint and Prettier setup: custom FSD checks live in `packages/eslint-config`, `.prettierrc` is per-app with `printWidth: 120`.
 - Prefer solutions that fit the existing project architecture.
 - Clarify ambiguities before writing code when they prevent a correct implementation.
 - Always update `index.ts` when adding a new public export.
