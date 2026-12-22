@@ -1,22 +1,34 @@
-import type { Locale } from '@shared/i18n'
+import { CALLS } from '../model/calls.const';
+import { CALL_LOBBIES, DEFAULT_LOBBY_ID } from '../model/lobbies.const';
+import type { ICallLobby, ICallRecord } from '../types';
+import type { Locale } from '@shared/i18n';
 
-import { CALLS } from '../model/calls.const'
-import type { ICallRecord } from '../types'
+const MOCK_LATENCY_MS = 3000;
 
-const MOCK_LATENCY_MS = 3000
+const waitFor = (signal?: AbortSignal): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted === true) {
+      reject(new DOMException('Aborted', 'AbortError'));
 
-export const fetchCalls = (locale: Locale, signal?: AbortSignal): Promise<readonly ICallRecord[]> => {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      reject(new DOMException('Aborted', 'AbortError'))
-      return
+      return;
     }
 
-    const timer = setTimeout(() => resolve(CALLS[locale]), MOCK_LATENCY_MS)
+    const timer = setTimeout(resolve, MOCK_LATENCY_MS);
 
     signal?.addEventListener('abort', () => {
-      clearTimeout(timer)
-      reject(new DOMException('Aborted', 'AbortError'))
-    })
-  })
-}
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    });
+  });
+
+export const fetchCalls = async (locale: Locale, signal?: AbortSignal): Promise<readonly ICallRecord[]> => {
+  await waitFor(signal);
+
+  return CALLS[locale];
+};
+
+export const fetchCallLobby = async (callId: string, locale: Locale, signal?: AbortSignal): Promise<ICallLobby> => {
+  await waitFor(signal);
+
+  return CALL_LOBBIES[locale][callId] ?? CALL_LOBBIES[locale][DEFAULT_LOBBY_ID];
+};

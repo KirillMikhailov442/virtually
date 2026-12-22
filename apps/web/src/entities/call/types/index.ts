@@ -1,1 +1,1 @@
-export type { ICallRecord } from './call.types'
+export type { ICallRecord, ICallLobby, ILobbyParticipant } from './call.types';

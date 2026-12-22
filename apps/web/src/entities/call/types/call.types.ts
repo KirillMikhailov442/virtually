@@ -1,9 +1,24 @@
+export interface ILobbyParticipant {
+  name: string;
+}
+
+export interface ICallLobby {
+  id: string;
+  name: string;
+  dateIso: string;
+  from: string;
+  to: string;
+  participants: readonly ILobbyParticipant[];
+  inCallCount: number;
+  hasPassword: boolean;
+}
+
 export interface ICallRecord {
-  id: string
-  name: string
-  dateIso: string
-  from: string
-  to: string
-  durationLabel: string
-  participants: string[]
+  id: string;
+  name: string;
+  dateIso: string;
+  from: string;
+  to: string;
+  durationLabel: string;
+  participants: string[];
 }
