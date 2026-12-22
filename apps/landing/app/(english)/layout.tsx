@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-
 import { LandingDocument } from "@app/layouts";
 
 interface RootLayoutProps {

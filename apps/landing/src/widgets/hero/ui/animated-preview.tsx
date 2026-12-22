@@ -1,9 +1,8 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-
 import { usePreviewMotion } from "../hooks/use-preview-motion";
 import styles from "./call-preview.module.scss";
+import { useRef, type ReactNode } from "react";
 
 interface AnimatedPreviewProps {
   children: ReactNode;

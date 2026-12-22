@@ -1,10 +1,9 @@
 "use client";
 
-import type { RefObject } from "react";
+import { PREVIEW_DEVICE_SELECTOR, PREVIEW_ENTRANCE, PREVIEW_MOTION_QUERY } from "../model/preview.const";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
-import { PREVIEW_DEVICE_SELECTOR, PREVIEW_ENTRANCE, PREVIEW_MOTION_QUERY } from "../model/preview.const";
+import type { RefObject } from "react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -23,11 +22,11 @@ export function usePreviewMotion(scope: RefObject<HTMLDivElement | null>) {
             .fromTo(PREVIEW_DEVICE_SELECTOR.desktop, from, {})
             .fromTo(PREVIEW_DEVICE_SELECTOR.phone, from, {}, phoneOffset);
         },
-        scope
+        scope,
       );
 
       return () => media.revert();
     },
-    { scope }
+    { scope },
   );
 }

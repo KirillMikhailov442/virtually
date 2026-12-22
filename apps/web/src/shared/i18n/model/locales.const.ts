@@ -3,8 +3,8 @@ export enum Locale {
   En = 'en',
 }
 
-export const LOCALE_STORAGE_KEY = 'virtually:locale'
+export const LOCALE_STORAGE_KEY = 'virtually:locale';
 
-export const DEFAULT_LOCALE: Locale = Locale.Ru
+export const DEFAULT_LOCALE: Locale = Locale.Ru;
 
-export const LOCALES: readonly Locale[] = Object.values(Locale)
+export const LOCALES: readonly Locale[] = Object.values(Locale);

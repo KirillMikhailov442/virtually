@@ -1,7 +1,6 @@
-import type { ChatPreviewMessages } from "@shared/i18n";
-
 import { CHAT_AUTHORS } from "../model/chat-preview.const";
 import styles from "./features-section.module.scss";
+import type { ChatPreviewMessages } from "@shared/i18n";
 
 interface ChatPreviewProps {
   messages: ChatPreviewMessages;

@@ -1,10 +1,8 @@
+import styles from "./start-section.module.scss";
 import { Button } from "@chakra-ui/react";
-
 import { PRODUCT_PATH } from "@shared/config";
 import type { StartSectionMessages } from "@shared/i18n";
 import { ScrollRevealSection } from "@shared/motion";
-
-import styles from "./start-section.module.scss";
 
 interface StartSectionProps {
   buttonLabel: string;

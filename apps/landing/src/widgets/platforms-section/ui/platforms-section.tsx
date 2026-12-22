@@ -1,11 +1,9 @@
+import { PLATFORMS } from "../model/platforms.const";
+import styles from "./platforms-section.module.scss";
 import { Badge, Button } from "@chakra-ui/react";
-
 import { PLATFORMS_ID } from "@shared/config";
 import type { PlatformsSectionMessages } from "@shared/i18n";
 import { ScrollRevealSection } from "@shared/motion";
-
-import { PLATFORMS } from "../model/platforms.const";
-import styles from "./platforms-section.module.scss";
 
 interface PlatformsSectionProps {
   messages: PlatformsSectionMessages;

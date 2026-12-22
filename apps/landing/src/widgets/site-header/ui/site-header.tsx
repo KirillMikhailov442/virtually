@@ -1,13 +1,10 @@
-import { Button } from "@chakra-ui/react";
-
-import { LocaleSwitch } from "@features/locale-switch";
-import { ThemeSwitch } from "@features/theme-switch";
-
-import { FEATURES_ANCHOR, PLATFORMS_ANCHOR, PRODUCT_PATH, SITE_NAME, TOP_ANCHOR } from "@shared/config";
-import type { LandingMessages, Locale } from "@shared/i18n";
-
 import { MobileMenu } from "./mobile-menu";
 import styles from "./site-header.module.scss";
+import { Button } from "@chakra-ui/react";
+import { FEATURES_ANCHOR, PLATFORMS_ANCHOR, PRODUCT_PATH, SITE_NAME, TOP_ANCHOR } from "@shared/config";
+import type { LandingMessages, Locale } from "@shared/i18n";
+import { LocaleSwitch } from "@features/locale-switch";
+import { ThemeSwitch } from "@features/theme-switch";
 
 interface SiteHeaderProps {
   locale: Locale;

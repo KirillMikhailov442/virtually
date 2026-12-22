@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
-import { Card } from "@chakra-ui/react";
-
 import styles from "./features-section.module.scss";
+import { Card } from "@chakra-ui/react";
+import type { ReactNode } from "react";
 
 interface FeatureCardProps {
   title: string;

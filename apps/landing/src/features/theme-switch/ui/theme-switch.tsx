@@ -1,10 +1,9 @@
 "use client";
 
+import styles from "./theme-switch.module.scss";
 import { IconButton } from "@chakra-ui/react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-
-import styles from "./theme-switch.module.scss";
 
 interface ThemeSwitchProps {
   label: string;

@@ -1,8 +1,7 @@
-import { getDefaultStore } from 'jotai'
-
-import { localeAtom } from '../model/lang.atoms'
-import { Locale } from '../model/locales.const'
+import { localeAtom } from '../model/lang.atoms';
+import type { Locale } from '../model/locales.const';
+import { getDefaultStore } from 'jotai';
 
 export const getLocale = (): Locale => {
-  return getDefaultStore().get(localeAtom)
-}
+  return getDefaultStore().get(localeAtom);
+};

@@ -33,13 +33,15 @@ const landingRegistration = `if ("serviceWorker" in navigator) {
 `;
 
 async function listAssets(directory, relativePath) {
-  const entries = await readdir(new URL(`${relativePath}/`, directory), { withFileTypes: true });
+  const entries = await readdir(new URL(`${relativePath}/`, directory), {
+    withFileTypes: true,
+  });
   const paths = await Promise.all(
     entries.map((entry) => {
       const path = `${relativePath}/${entry.name}`;
 
       return entry.isDirectory() ? listAssets(directory, path) : [path];
-    })
+    }),
   );
 
   return paths.flat();
@@ -54,7 +56,10 @@ if (build === undefined) {
 }
 
 if (target === "landing") {
-  await writeFile(new URL("register-pwa.js", build.directory), landingRegistration);
+  await writeFile(
+    new URL("register-pwa.js", build.directory),
+    landingRegistration,
+  );
 }
 
 const [bundles, icons, worker] = await Promise.all([
@@ -62,7 +67,9 @@ const [bundles, icons, worker] = await Promise.all([
   listAssets(build.directory, "icons"),
   readFile(new URL("service-worker.js", import.meta.url), "utf8"),
 ]);
-const paths = [...build.publicFiles, ...bundles, ...icons].filter((path) => !path.endsWith(".map")).sort();
+const paths = [...build.publicFiles, ...bundles, ...icons]
+  .filter((path) => !path.endsWith(".map"))
+  .sort();
 const documents = Object.entries(build.documents);
 const assets = paths.map((path) => [`${build.prefix}${path}`, path]);
 const version = createHash("sha256").update(worker);
@@ -78,4 +85,7 @@ const config = {
   assets: assets.map(([url]) => url),
 };
 
-await writeFile(new URL("sw.js", build.directory), `const config = ${JSON.stringify(config)};\n${worker}`);
+await writeFile(
+  new URL("sw.js", build.directory),
+  `const config = ${JSON.stringify(config)};\n${worker}`,
+);

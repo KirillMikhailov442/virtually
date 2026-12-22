@@ -1,5 +1,4 @@
 import { Apple, Bot, Globe, Grid2X2, Smartphone, SquareTerminal } from "lucide-react";
-
 import { PRODUCT_PATH } from "@shared/config";
 
 export const PLATFORMS = [

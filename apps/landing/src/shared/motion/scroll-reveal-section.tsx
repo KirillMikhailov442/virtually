@@ -1,9 +1,8 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-
 import styles from "./scroll-reveal-section.module.scss";
 import { useScrollReveal } from "./use-scroll-reveal";
+import { useRef, type ReactNode } from "react";
 
 interface ScrollRevealSectionProps {
   children: ReactNode;

@@ -1,11 +1,10 @@
 "use client";
 
-import type { RefObject } from "react";
+import { SCROLL_REVEAL } from "./scroll-reveal.const";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-import { SCROLL_REVEAL } from "./scroll-reveal.const";
+import type { RefObject } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -28,6 +27,6 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>) {
 
       return () => media.revert();
     },
-    { scope }
+    { scope },
   );
 }

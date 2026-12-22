@@ -1,12 +1,11 @@
-import { Locale } from '@shared/i18n'
+import type { ICallRecord } from '../types';
+import { Locale } from '@shared/i18n';
 
-import type { ICallRecord } from '../types'
-
-const RU_NAMES = ['Аня', 'Борис', 'Вера', 'Глеб', 'Даша', 'Егор', 'Женя', 'Кирилл']
-const EN_NAMES = ['Alice', 'Ben', 'Clara', 'Dan', 'Emma', 'Felix', 'Grace', 'Henry']
+const RU_NAMES = ['Аня', 'Борис', 'Вера', 'Глеб', 'Даша', 'Егор', 'Женя', 'Кирилл'];
+const EN_NAMES = ['Alice', 'Ben', 'Clara', 'Dan', 'Emma', 'Felix', 'Grace', 'Henry'];
 
 const names = (pool: readonly string[], offset: number, count: number) =>
-  Array.from({ length: count }, (_, index) => pool[(offset + index) % pool.length])
+  Array.from({ length: count }, (_, index) => pool[(offset + index) % pool.length]);
 
 export const CALLS: Record<Locale, readonly ICallRecord[]> = {
   [Locale.Ru]: [
@@ -121,4 +120,4 @@ export const CALLS: Record<Locale, readonly ICallRecord[]> = {
       participants: names(EN_NAMES, 2, 2),
     },
   ],
-}
+};

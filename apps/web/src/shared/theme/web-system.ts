@@ -1,4 +1,4 @@
-import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react'
+import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
 const webConfig = defineConfig({
   theme: {
@@ -34,6 +34,6 @@ const webConfig = defineConfig({
       },
     },
   },
-})
+});
 
-export const webSystem = createSystem(defaultConfig, webConfig)
+export const webSystem = createSystem(defaultConfig, webConfig);

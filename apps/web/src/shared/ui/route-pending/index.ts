@@ -1,1 +1,1 @@
-export { RoutePending } from './route-pending'
+export { RoutePending } from './route-pending';

@@ -4,6 +4,6 @@ export enum Theme {
   System = 'system',
 }
 
-export const THEME_STORAGE_KEY = 'virtually:theme'
+export const THEME_STORAGE_KEY = 'virtually:theme';
 
-export const DEFAULT_THEME: Theme = Theme.System
+export const DEFAULT_THEME: Theme = Theme.System;

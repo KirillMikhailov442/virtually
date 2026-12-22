@@ -1,12 +1,8 @@
-import type { ReactNode } from "react";
 import Script from "next/script";
-
+import type { ReactNode } from "react";
 import "@fontsource-variable/inter/wght.css";
-
-import { ChakraProvider, ThemeProvider } from "@app/providers";
-
 import type { Locale } from "@shared/i18n";
-
+import { ChakraProvider, ThemeProvider } from "@app/providers";
 import "../../../styles/globals.scss";
 
 interface LandingDocumentProps {

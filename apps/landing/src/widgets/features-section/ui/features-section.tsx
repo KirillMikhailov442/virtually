@@ -1,13 +1,11 @@
-import { Badge } from "@chakra-ui/react";
-
-import { FEATURES_ID } from "@shared/config";
-import type { FeatureSectionMessages } from "@shared/i18n";
-import { ScrollRevealSection } from "@shared/motion";
-
 import { ROOM_AVATAR_COLORS } from "../model/chat-preview.const";
 import { ChatPreview } from "./chat-preview";
 import { FeatureCard } from "./feature-card";
 import styles from "./features-section.module.scss";
+import { Badge } from "@chakra-ui/react";
+import { FEATURES_ID } from "@shared/config";
+import type { FeatureSectionMessages } from "@shared/i18n";
+import { ScrollRevealSection } from "@shared/motion";
 
 interface FeaturesSectionProps {
   messages: FeatureSectionMessages;

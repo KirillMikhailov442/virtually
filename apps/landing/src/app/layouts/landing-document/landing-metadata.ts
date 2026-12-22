@@ -1,9 +1,7 @@
+import { LANDING_ICONS, OPEN_GRAPH_LOCALES, SOCIAL_IMAGE } from "./landing-metadata.const";
 import type { Metadata } from "next";
-
 import { SITE_NAME } from "@shared/config";
 import { landingMessages, LOCALE_PATHS, type Locale } from "@shared/i18n";
-
-import { LANDING_ICONS, OPEN_GRAPH_LOCALES, SOCIAL_IMAGE } from "./landing-metadata.const";
 
 function getSiteOrigin(): URL | undefined {
   const value = process.env.SITE_ORIGIN?.trim();

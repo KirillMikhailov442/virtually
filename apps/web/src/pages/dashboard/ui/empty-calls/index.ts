@@ -1,1 +1,1 @@
-export { EmptyCalls } from './empty-calls'
+export { EmptyCalls } from './empty-calls';

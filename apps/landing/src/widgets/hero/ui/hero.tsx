@@ -1,10 +1,8 @@
-import { Button } from "@chakra-ui/react";
-
-import { PRODUCT_PATH } from "@shared/config";
-import type { LandingMessages } from "@shared/i18n";
-
 import { CallPreview } from "./call-preview";
 import styles from "./hero.module.scss";
+import { Button } from "@chakra-ui/react";
+import { PRODUCT_PATH } from "@shared/config";
+import type { LandingMessages } from "@shared/i18n";
 
 interface HeroProps {
   messages: LandingMessages;

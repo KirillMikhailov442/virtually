@@ -1,1 +1,1 @@
-export { CallsTable } from './calls-table'
+export { CallsTable } from './calls-table';

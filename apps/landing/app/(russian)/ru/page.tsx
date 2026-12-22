@@ -1,6 +1,5 @@
-import { getLandingMetadata } from "@app/layouts";
-
 import { LandingPage } from "@pages/landing";
+import { getLandingMetadata } from "@app/layouts";
 
 export const metadata = getLandingMetadata("ru");
 

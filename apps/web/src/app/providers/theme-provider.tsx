@@ -1,14 +1,13 @@
-import type { ReactNode } from 'react'
-
-import { useThemeApply, useThemeSync } from '@shared/theme'
+import type { ReactNode } from 'react';
+import { useThemeApply, useThemeSync } from '@shared/theme';
 
 interface ThemeProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
-  useThemeSync()
-  useThemeApply()
+  useThemeSync();
+  useThemeApply();
 
-  return <>{children}</>
-}
+  return <>{children}</>;
+};

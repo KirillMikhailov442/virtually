@@ -1,8 +1,6 @@
-import { Link } from "@chakra-ui/react";
-
-import { CONTACT_URL, SITE_NAME } from "@shared/config";
-
 import styles from "./site-footer.module.scss";
+import { Link } from "@chakra-ui/react";
+import { CONTACT_URL, SITE_NAME } from "@shared/config";
 
 interface SiteFooterProps {
   contactLabel: string;

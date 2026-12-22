@@ -1,14 +1,12 @@
+import styles from "./landing-page.module.scss";
+import { TOP_ANCHOR } from "@shared/config";
+import { landingMessages, type Locale } from "@shared/i18n";
 import { FeaturesSection } from "@widgets/features-section";
 import { Hero } from "@widgets/hero";
 import { PlatformsSection } from "@widgets/platforms-section";
 import { SiteFooter } from "@widgets/site-footer";
 import { SiteHeader } from "@widgets/site-header";
 import { StartSection } from "@widgets/start-section";
-
-import { TOP_ANCHOR } from "@shared/config";
-import { landingMessages, type Locale } from "@shared/i18n";
-
-import styles from "./landing-page.module.scss";
 
 interface LandingPageProps {
   locale: Locale;

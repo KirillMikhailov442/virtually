@@ -1,10 +1,8 @@
-import { Mic, PhoneOff, Video } from "lucide-react";
-
-import { SITE_NAME } from "@shared/config";
-
 import { PARTICIPANTS, PHONE_PARTICIPANT_COUNT } from "../model/preview.const";
 import { AnimatedPreview } from "./animated-preview";
 import styles from "./call-preview.module.scss";
+import { Mic, PhoneOff, Video } from "lucide-react";
+import { SITE_NAME } from "@shared/config";
 
 interface CallPreviewProps {
   meeting: string;

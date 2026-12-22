@@ -1,1 +1,1 @@
-export { NewCallCard } from './new-call-card'
+export { NewCallCard } from './new-call-card';

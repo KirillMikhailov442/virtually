@@ -1,8 +1,6 @@
-import { Button, Group } from "@chakra-ui/react";
-
-import { LOCALE_PATHS, type Locale } from "@shared/i18n";
-
 import styles from "./locale-switch.module.scss";
+import { Button, Group } from "@chakra-ui/react";
+import { LOCALE_PATHS, type Locale } from "@shared/i18n";
 
 interface LocaleSwitchProps {
   label: string;

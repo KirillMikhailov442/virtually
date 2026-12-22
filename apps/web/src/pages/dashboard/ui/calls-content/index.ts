@@ -1,1 +1,1 @@
-export { CallsContent } from './calls-content'
+export { CallsContent } from './calls-content';

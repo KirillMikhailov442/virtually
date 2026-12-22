@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-
 import type { Locale } from "@shared/i18n";
 
 export const OPEN_GRAPH_LOCALES: Record<Locale, string> = { en: "en_US", ru: "ru_RU" };

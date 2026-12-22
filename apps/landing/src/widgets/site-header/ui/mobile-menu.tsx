@@ -1,12 +1,10 @@
 "use client";
 
+import styles from "./site-header.module.scss";
 import { IconButton, Menu, Portal } from "@chakra-ui/react";
 import { Menu as MenuIcon } from "lucide-react";
-
 import { FEATURES_ANCHOR, PLATFORMS_ANCHOR, PRODUCT_PATH } from "@shared/config";
 import type { LandingMessages } from "@shared/i18n";
-
-import styles from "./site-header.module.scss";
 
 interface MobileMenuProps {
   messages: LandingMessages;

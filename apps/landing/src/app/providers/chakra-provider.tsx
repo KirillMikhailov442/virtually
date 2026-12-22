@@ -1,8 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { ChakraProvider as ChakraSystemProvider } from "@chakra-ui/react";
-
+import type { ReactNode } from "react";
 import { landingSystem } from "@shared/theme";
 
 interface ChakraProviderProps {

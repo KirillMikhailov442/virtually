@@ -1,1 +1,1 @@
-export { JoinCallCard } from './join-call-card'
+export { JoinCallCard } from './join-call-card';
