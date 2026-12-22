@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const DEFAULT_PORT = "3000";
 
 try {
-  process.loadEnvFile(fileURLToPath(new URL("../../.env", import.meta.url)));
+  process.loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url)));
 } catch {
   process.env.LANDING_DEV_PORT ??= DEFAULT_PORT;
 }

@@ -27,7 +27,7 @@ if (directory === undefined) {
 }
 
 try {
-  process.loadEnvFile(fileURLToPath(new URL("../../.env", import.meta.url)));
+  process.loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url)));
 } catch {
   process.env[`${target.toUpperCase()}_PREVIEW_PORT`] ??= DEFAULT_PORTS[target];
 }

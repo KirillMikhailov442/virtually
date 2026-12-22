@@ -1,12 +1,20 @@
 {
   "name": "virtually",
+  "contributors": [
+    {
+      "name": "Mikhailov Kirill",
+      "email": "mikhailovkirill342@gmail.com"
+    }
+  ],
+  "description": "Virtually monorepo: video-calls web client and landing",
   "private": true,
   "packageManager": "pnpm@12.3.4",
   "scripts": {
-    "dev": "turbo run dev --filter=@virtually/web",
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@virtually/web",
+    "dev:landing": "turbo run dev --filter=@virtually/landing",
     "build": "turbo run build --filter=@virtually/web",
     "typecheck": "turbo run typecheck",
-    "dev:landing": "turbo run dev --filter=@virtually/landing",
     "preview": "turbo run preview --filter=@virtually/web",
     "preview:landing": "turbo run preview --filter=@virtually/landing",
     "build:landing": "turbo run build --filter=@virtually/landing",
