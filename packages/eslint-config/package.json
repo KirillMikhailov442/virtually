@@ -10,6 +10,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "node --check index.js && node --check fsd.js"
+  },
   "exports": {
     ".": "./index.js"
   },
