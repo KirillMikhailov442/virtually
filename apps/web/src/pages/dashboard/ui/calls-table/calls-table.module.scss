@@ -40,7 +40,7 @@
   justify-content: flex-end;
 }
 
-@media (max-width: 760px) {
+@include breakpoint-down(tablet) {
   .row {
     padding: 0 16px;
   }

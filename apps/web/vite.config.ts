@@ -15,6 +15,14 @@ export default defineConfig(({ mode }) => {
   return {
     base: '/app/',
     plugins: [react(), svgReact()],
+    css: {
+      preprocessorOptions: {
+        scss: {
+          loadPaths: [fileURLToPath(new URL('./src', import.meta.url))],
+          additionalData: '@use "app/styles/breakpoints" as *;',
+        },
+      },
+    },
     resolve: {
       tsconfigPaths: true,
     },
