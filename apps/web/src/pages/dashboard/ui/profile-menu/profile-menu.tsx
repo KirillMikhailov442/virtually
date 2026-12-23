@@ -40,18 +40,18 @@ export const ProfileMenu = () => {
                 <Menu.Item
                   key={item.id}
                   className={s.menuItem}
-                  closeOnSelect={false}
+                  closeOnSelect={item.closeOnSelect}
                   onClick={item.onSelect}
                   value={item.id}
                 >
                   <Icon aria-hidden="true" className={s.menuItemIcon} size={16} strokeWidth={1.8} />
                   <span>{item.label}</span>
-                  <span className={s.menuItemValue}>{item.value}</span>
+                  {item.value !== undefined && <span className={s.menuItemValue}>{item.value}</span>}
                 </Menu.Item>
               );
             })}
             <Box className={s.menuFooter}>
-              <Menu.Item className={clsx(s.menuItem, s.menuItemDanger)} value="logout">
+              <Menu.Item className={clsx(s.menuItem, s.menuItemDanger)} closeOnSelect={true} value="logout">
                 <LogOut aria-hidden="true" className={s.menuItemIcon} size={18} strokeWidth={1.8} />
                 {t('profile.logout')}
               </Menu.Item>

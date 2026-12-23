@@ -9,9 +9,26 @@
   },
   "profile": {
     "menuLabel": "Profile menu",
+    "profile": "Profile",
     "language": "Language",
     "theme": "Theme",
     "logout": "Sign out"
+  },
+  "profileModal": {
+    "title": "Profile",
+    "lastName": "Last name",
+    "firstName": "First name",
+    "email": "Email",
+    "save": "Save",
+    "errors": {
+      "lastNameRequired": "Enter your last name",
+      "lastNameTooLong": "Up to 50 characters",
+      "firstNameRequired": "Enter your first name",
+      "firstNameTooLong": "Up to 50 characters",
+      "emailRequired": "Enter your email",
+      "emailTooLong": "Up to 254 characters",
+      "emailInvalid": "Invalid email"
+    }
   },
   "modal": {
     "close": "Close"

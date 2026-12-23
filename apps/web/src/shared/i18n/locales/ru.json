@@ -9,9 +9,26 @@
   },
   "profile": {
     "menuLabel": "Меню профиля",
+    "profile": "Профиль",
     "language": "Язык",
     "theme": "Тема",
     "logout": "Выйти из аккаунта"
+  },
+  "profileModal": {
+    "title": "Профиль",
+    "lastName": "Фамилия",
+    "firstName": "Имя",
+    "email": "Почта",
+    "save": "Сохранить",
+    "errors": {
+      "lastNameRequired": "Укажите фамилию",
+      "lastNameTooLong": "Не более 50 символов",
+      "firstNameRequired": "Укажите имя",
+      "firstNameTooLong": "Не более 50 символов",
+      "emailRequired": "Укажите почту",
+      "emailTooLong": "Не более 254 символов",
+      "emailInvalid": "Некорректная почта"
+    }
   },
   "modal": {
     "close": "Закрыть"

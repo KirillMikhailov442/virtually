@@ -1,0 +1,17 @@
+.profile {
+  display: flex;
+  justify-content: center;
+}
+
+.profileAvatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 32px;
+  background: var(--chakra-colors-app-avatar-bg);
+  color: var(--chakra-colors-app-avatar-fg);
+}
