@@ -1,0 +1,29 @@
+.content [data-part='table-cell-trigger'] {
+  color: var(--chakra-colors-app-fg);
+  cursor: pointer;
+
+  &:hover:not([data-selected]) {
+    background: var(--chakra-colors-app-hover);
+    color: var(--chakra-colors-app-fg);
+  }
+
+  &[data-selected] {
+    background: var(--chakra-colors-app-accent);
+    color: var(--chakra-colors-app-onAccent);
+  }
+
+  &[data-today]:not([data-selected]) {
+    color: var(--chakra-colors-app-accent);
+  }
+
+  &[data-outside-day]:not([data-selected]) {
+    color: var(--chakra-colors-app-muted);
+  }
+
+  &[data-disabled],
+  &[data-unavailable] {
+    color: var(--chakra-colors-app-muted);
+    opacity: 0.4;
+    cursor: default;
+  }
+}
