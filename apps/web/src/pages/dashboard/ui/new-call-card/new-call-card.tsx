@@ -1,9 +1,11 @@
 import s from './new-call-card.module.scss';
 import { Box, Button, Heading, Text } from '@chakra-ui/react';
 import { useTranslations } from '@shared/i18n';
+import { ModalId, useModal } from '@shared/modal';
 
 export const NewCallCard = () => {
   const t = useTranslations();
+  const { open: openCreateCall } = useModal(ModalId.CallCreate);
 
   return (
     <Box as="section" className={s.card}>
@@ -20,6 +22,7 @@ export const NewCallCard = () => {
           fontSize="15px"
           fontWeight="600"
           height="var(--v-control)"
+          onClick={() => openCreateCall()}
           paddingInline="20px"
           whiteSpace="nowrap"
         >
@@ -33,6 +36,7 @@ export const NewCallCard = () => {
           fontSize="15px"
           fontWeight="600"
           height="var(--v-control)"
+          onClick={() => openCreateCall()}
           paddingInline="20px"
           whiteSpace="nowrap"
         >

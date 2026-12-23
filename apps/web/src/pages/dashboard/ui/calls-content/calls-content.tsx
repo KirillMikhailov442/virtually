@@ -4,6 +4,7 @@ import s from './calls-content.module.scss';
 import { Box } from '@chakra-ui/react';
 import { Video } from 'lucide-react';
 import { useTranslations } from '@shared/i18n';
+import { ModalId, useModal } from '@shared/modal';
 import type { ICallRecord } from '@entities/call';
 
 interface CallsContentProps {
@@ -12,6 +13,7 @@ interface CallsContentProps {
 
 export const CallsContent = ({ calls }: CallsContentProps) => {
   const t = useTranslations();
+  const { open: openCreateCall } = useModal(ModalId.CallCreate);
 
   if (calls.length === 0) {
     return (
@@ -27,6 +29,7 @@ export const CallsContent = ({ calls }: CallsContentProps) => {
             fontSize="15px"
             fontWeight="600"
             height="var(--v-control)"
+            onClick={() => openCreateCall()}
             paddingInline="20px"
             whiteSpace="nowrap"
           >

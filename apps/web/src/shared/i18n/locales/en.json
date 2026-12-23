@@ -13,11 +13,40 @@
     "theme": "Theme",
     "logout": "Sign out"
   },
+  "modal": {
+    "close": "Close"
+  },
   "newCall": {
     "title": "New call",
     "subtitle": "Start now or schedule for later",
     "create": "Create call",
     "schedule": "Schedule"
+  },
+  "createCall": {
+    "nameLabel": "Title",
+    "dateLabel": "Date",
+    "datePlaceholder": "Select a date",
+    "fromLabel": "Start",
+    "toLabel": "End",
+    "timePlaceholder": "HH:MM",
+    "linkLabel": "Invite link",
+    "copy": "Copy",
+    "recordLabel": "Record the call",
+    "schedule": "Schedule",
+    "startNow": "Start now",
+    "errors": {
+      "nameRequired": "Enter the call title",
+      "dateInvalid": "Invalid date",
+      "datePast": "The date cannot be in the past",
+      "timeInvalid": "Enter the time as HH:MM",
+      "timeOrder": "End must be later than start"
+    }
+  },
+  "confirm": {
+    "title": "Confirm the action",
+    "description": "This action cannot be undone",
+    "apply": "Confirm",
+    "cancel": "Cancel"
   },
   "join": {
     "title": "Join a call",

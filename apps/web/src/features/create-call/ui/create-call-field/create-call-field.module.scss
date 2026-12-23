@@ -1,0 +1,16 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  color: var(--chakra-colors-app-muted);
+  font-size: 13px;
+}
+
+.fieldError {
+  color: var(--chakra-colors-app-danger);
+  font-size: 13px;
+}

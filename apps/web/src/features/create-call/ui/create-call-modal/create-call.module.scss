@@ -1,0 +1,38 @@
+.timeRow {
+  display: flex;
+  gap: 12px;
+}
+
+.timeRow > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.linkRow {
+  position: relative;
+  min-width: 0;
+}
+
+.linkButton {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  height: 36px;
+}
+
+.linkRow input {
+  padding-right: 116px;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.recordInput {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--chakra-colors-app-accent);
+}
