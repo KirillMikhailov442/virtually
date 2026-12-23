@@ -1,6 +1,7 @@
+import { formatCallDuration } from '../lib/format-call-duration';
 import { CALLS } from '../model/calls.const';
 import { CALL_LOBBIES, DEFAULT_LOBBY_ID } from '../model/lobbies.const';
-import type { ICallLobby, ICallRecord } from '../types';
+import type { ICallCreateRequest, ICallLobby, ICallRecord } from '../types';
 import type { Locale } from '@shared/i18n';
 
 const MOCK_LATENCY_MS = 3000;
@@ -25,6 +26,24 @@ export const fetchCalls = async (locale: Locale, signal?: AbortSignal): Promise<
   await waitFor(signal);
 
   return CALLS[locale];
+};
+
+export const createCall = async (request: ICallCreateRequest, locale: Locale): Promise<ICallRecord> => {
+  await waitFor();
+
+  const record: ICallRecord = {
+    id: crypto.randomUUID(),
+    name: request.name,
+    dateIso: request.dateIso,
+    from: request.from,
+    to: request.to,
+    durationLabel: formatCallDuration(request.from, request.to, locale),
+    participants: [],
+  };
+
+  CALLS[locale].unshift(record);
+
+  return record;
 };
 
 export const fetchCallLobby = async (callId: string, locale: Locale, signal?: AbortSignal): Promise<ICallLobby> => {

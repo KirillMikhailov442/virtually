@@ -1,3 +1,11 @@
+export interface ICallCreateRequest {
+  name: string;
+  dateIso: string;
+  from: string;
+  to: string;
+  record: boolean;
+}
+
 export interface ILobbyParticipant {
   name: string;
 }
