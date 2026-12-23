@@ -1,15 +1,15 @@
-import s from './create-call-field.module.scss';
+import s from './field.module.scss';
 import { Box } from '@chakra-ui/react';
 import type { ReactNode } from 'react';
 
-interface CreateCallFieldProps {
+interface FieldProps {
   htmlFor: string;
   label: string;
   error?: string;
   children: ReactNode;
 }
 
-export const CreateCallField = ({ htmlFor, label, error, children }: CreateCallFieldProps) => (
+export const Field = ({ htmlFor, label, error, children }: FieldProps) => (
   <Box className={s.field}>
     <label className={s.fieldLabel} htmlFor={htmlFor}>
       {label}

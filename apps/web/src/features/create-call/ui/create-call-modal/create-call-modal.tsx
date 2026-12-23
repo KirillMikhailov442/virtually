@@ -3,7 +3,6 @@ import { generateInviteLink } from '../../lib/generate-invite-link';
 import { DEFAULT_FROM, DEFAULT_TO } from '../../model/create-call.const';
 import { createCallSchema, type CreateCallFormValues } from '../../model/create-call.schema';
 import type { CallSubmitMode } from '../../types';
-import { CreateCallField } from '../create-call-field';
 import s from './create-call.module.scss';
 import { Box, Button, Input } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -13,7 +12,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { RoutePath } from '@shared/config';
 import { useLocale, useTranslations } from '@shared/i18n';
 import { Modal, ModalId, useModal } from '@shared/modal';
-import { DatePicker } from '@shared/ui';
+import { DatePicker, Field } from '@shared/ui';
 import { useCreateCall } from '@entities/call';
 import type { ICallCreateRequest } from '@entities/call';
 
@@ -118,7 +117,7 @@ export const CreateCallModal = () => {
       pending={createCall.isPending}
       title={t('newCall.title')}
     >
-      <CreateCallField error={errors.name?.message} htmlFor="create-call-name" label={t('createCall.nameLabel')}>
+      <Field error={errors.name?.message} htmlFor="create-call-name" label={t('createCall.nameLabel')}>
         <Controller
           control={control}
           name="name"
@@ -126,8 +125,8 @@ export const CreateCallModal = () => {
             <Input id="create-call-name" onChange={(event) => field.onChange(event.target.value)} value={field.value} />
           )}
         />
-      </CreateCallField>
-      <CreateCallField error={errors.date?.message} htmlFor="create-call-date" label={t('createCall.dateLabel')}>
+      </Field>
+      <Field error={errors.date?.message} htmlFor="create-call-date" label={t('createCall.dateLabel')}>
         <Controller
           control={control}
           name="date"
@@ -141,9 +140,9 @@ export const CreateCallModal = () => {
             />
           )}
         />
-      </CreateCallField>
+      </Field>
       <Box className={s.timeRow}>
-        <CreateCallField error={errors.from?.message} htmlFor="create-call-from" label={t('createCall.fromLabel')}>
+        <Field error={errors.from?.message} htmlFor="create-call-from" label={t('createCall.fromLabel')}>
           <Controller
             control={control}
             name="from"
@@ -156,8 +155,8 @@ export const CreateCallModal = () => {
               />
             )}
           />
-        </CreateCallField>
-        <CreateCallField error={errors.to?.message} htmlFor="create-call-to" label={t('createCall.toLabel')}>
+        </Field>
+        <Field error={errors.to?.message} htmlFor="create-call-to" label={t('createCall.toLabel')}>
           <Controller
             control={control}
             name="to"
@@ -170,9 +169,9 @@ export const CreateCallModal = () => {
               />
             )}
           />
-        </CreateCallField>
+        </Field>
       </Box>
-      <CreateCallField htmlFor="create-call-link" label={t('createCall.linkLabel')}>
+      <Field htmlFor="create-call-link" label={t('createCall.linkLabel')}>
         <Box className={s.linkRow}>
           <Controller
             control={control}
@@ -200,7 +199,7 @@ export const CreateCallModal = () => {
             {t('createCall.copy')}
           </Button>
         </Box>
-      </CreateCallField>
+      </Field>
       <label className={s.record}>
         <input className={s.recordInput} type="checkbox" {...register('record')} />
         {t('createCall.recordLabel')}
