@@ -45,6 +45,26 @@ Follow the global `fsd-slice` skill for slice structure, barrels, components,
 icons, translated lists, and function declarations. Follow the global `i18n`
 skill for the `shared/i18n` slice and the `jotai-state` skill for atoms.
 
+### Route guards
+
+- Guards live only in the app layer: `src/app/routing/guards/`.
+- One file per guard with a `.guard.ts` suffix; function names end with
+  `Guard`: `requireAuthGuard`, `requireGuestGuard`.
+
+### API functions
+
+- Every API request function is named with the `Fetch` suffix: `loginFetch`,
+  `callsFetch`, `createCallFetch`.
+
+### Query and mutation keys
+
+- Keys are TypeScript enums with `PascalCase` names and `PascalCase` members
+  (`UserQueryKeys`, `AuthMutationKeys.Login`); values are `domain:action` strings.
+- Queries and mutations use separate enums.
+- Parametrized keys are builder objects deriving tuples from the enum value
+  (`callListKeys.byLocale(locale)`), never inline arrays.
+- Invalidation and `mutationKey` reference the same enum constants.
+
 ## Verifying Work in the Browser
 
 When you (the agent) want to visually check the running app, open it through
