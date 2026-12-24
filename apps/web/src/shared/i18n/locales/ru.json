@@ -30,6 +30,65 @@
       "emailInvalid": "Некорректная почта"
     }
   },
+  "signUp": {
+    "title": "Создать аккаунт",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "email": "Почта",
+    "password": "Пароль",
+    "submit": "Зарегистрироваться",
+    "hasAccount": "Уже есть аккаунт?",
+    "signInLink": "Войти",
+    "placeholders": {
+      "firstName": "Иван",
+      "lastName": "Иванов",
+      "email": "name@example.com",
+      "password": "Не менее {{min}} символов"
+    },
+    "errors": {
+      "firstNameRequired": "Укажите имя",
+      "lastNameRequired": "Укажите фамилию",
+      "nameTooLong": "Не более 50 символов",
+      "nameInvalid": "Только буквы, пробелы и дефис",
+      "emailRequired": "Укажите почту",
+      "emailTooLong": "Не более 254 символов",
+      "emailInvalid": "Некорректная почта",
+      "passwordRequired": "Укажите пароль",
+      "passwordTooShort": "Минимум {{min}} символов",
+      "passwordTooLong": "Не более {{max}} символов",
+      "passwordNoLetter": "Добавьте хотя бы одну букву",
+      "passwordNoDigit": "Добавьте хотя бы одну цифру"
+    }
+  },
+  "signIn": {
+    "title": "Вход",
+    "email": "Почта",
+    "password": "Пароль",
+    "submit": "Войти",
+    "noAccount": "Нет аккаунта?",
+    "signUpLink": "Зарегистрироваться",
+    "placeholders": {
+      "email": "name@example.com",
+      "password": "Введите пароль"
+    },
+    "errors": {
+      "emailRequired": "Укажите почту",
+      "emailTooLong": "Не более 254 символов",
+      "emailInvalid": "Некорректная почта",
+      "passwordRequired": "Укажите пароль",
+      "passwordTooLong": "Не более {{max}} символов"
+    }
+  },
+  "passwordInput": {
+    "toggleVisibility": "Показать или скрыть пароль"
+  },
+  "checkEmail": {
+    "title": "Подтвердите почту",
+    "description": "Мы отправили письмо со ссылкой для подтверждения. Перейдите по ней, чтобы активировать аккаунт.",
+    "descriptionWithEmail": "Мы отправили письмо на {{email}}. Перейдите по ссылке в письме, чтобы активировать аккаунт.",
+    "spamHint": "Не видите письмо? Проверьте папку «Спам».",
+    "back": "Назад к регистрации"
+  },
   "modal": {
     "close": "Закрыть"
   },

@@ -1,0 +1,44 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main {
+  width: 100%;
+  max-width: 440px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.card {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--chakra-colors-app-outline);
+  border-radius: var(--v-radius-card);
+  background: var(--chakra-colors-app-card);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@include breakpoint-down(tablet) {
+  .main {
+    padding: 32px 20px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+}
