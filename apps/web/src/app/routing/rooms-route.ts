@@ -1,3 +1,4 @@
+import { requireAuthGuard } from './guards';
 import { rootRoute } from './root-route';
 import { createRoute } from '@tanstack/react-router';
 
@@ -14,6 +15,7 @@ export const roomsRoute = createRoute({
     stringify: (params) => ({ roomId: params.roomId }),
   },
   validateSearch: (search) => roomSearchSchema.parse(search),
+  beforeLoad: () => requireAuthGuard(),
   pendingComponent: RoutePending,
   errorComponent: RouteError,
   component: RoomPage,

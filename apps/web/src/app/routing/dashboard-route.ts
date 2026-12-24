@@ -1,3 +1,4 @@
+import { requireAuthGuard } from './guards';
 import { rootRoute } from './root-route';
 import { createRoute } from '@tanstack/react-router';
 
@@ -11,6 +12,7 @@ export const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: RoutePath.Dashboard,
   beforeLoad: async ({ context }) => {
+    await requireAuthGuard();
     await context.queryClient.ensureQueryData(callsQueryOptions(getLocale()));
   },
   pendingComponent: RoutePending,

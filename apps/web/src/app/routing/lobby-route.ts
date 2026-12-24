@@ -1,3 +1,4 @@
+import { requireAuthGuard } from './guards';
 import { rootRoute } from './root-route';
 import { createRoute } from '@tanstack/react-router';
 
@@ -15,6 +16,7 @@ export const lobbyRoute = createRoute({
     stringify: (params) => ({ callId: params.callId }),
   },
   beforeLoad: async ({ context, params }) => {
+    await requireAuthGuard();
     await context.queryClient.ensureQueryData(lobbyQueryOptions(params.callId, getLocale()));
   },
   pendingComponent: RoutePending,
