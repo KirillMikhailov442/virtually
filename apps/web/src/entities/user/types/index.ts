@@ -1,1 +1,1 @@
-export type { IUser } from './user.types';
+export type { IUser, IUserResponse } from './user.types';

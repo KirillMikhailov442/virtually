@@ -1,4 +1,18 @@
+import type { RoleType } from '../model/role-type.const';
+
 export interface IUser {
   name: string;
   email: string;
+}
+
+export interface IUserResponse {
+  id: string;
+  name: string;
+  surname: string;
+  email: string;
+  isConfirmedEmail: boolean;
+  isBlocked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  roles: readonly RoleType[];
 }

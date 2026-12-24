@@ -7,6 +7,12 @@ import { rootRoute } from './root-route';
 import { signInRoute } from './sign-in-route';
 import { signUpRoute } from './sign-up-route';
 import { createRouter } from '@tanstack/react-router';
+import { getDefaultStore } from 'jotai';
+
+import { setSessionExpiredHandler } from '@shared/api';
+import { RoutePath } from '@shared/config';
+
+import { resetSessionAtom } from '@entities/session';
 
 const routeTree = rootRoute.addChildren([
   dashboardRoute,
@@ -22,6 +28,12 @@ export const router = createRouter({
   basepath: import.meta.env.BASE_URL.replace(/\/$/, ''),
   context: { queryClient },
   defaultPreload: 'intent',
+});
+
+setSessionExpiredHandler(() => {
+  getDefaultStore().set(resetSessionAtom);
+  queryClient.clear();
+  void router.navigate({ to: RoutePath.SignIn });
 });
 
 declare module '@tanstack/react-router' {
