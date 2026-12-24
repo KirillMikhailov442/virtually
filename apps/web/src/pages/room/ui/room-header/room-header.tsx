@@ -3,6 +3,7 @@ import type { IRoomParticipant } from '../../types';
 import { RecordingBadge } from '../recording-badge';
 import s from './room-header.module.scss';
 import { Box, Heading } from '@chakra-ui/react';
+
 import { ProfileMenu } from '@widgets/profile-menu';
 
 interface RoomHeaderProps {

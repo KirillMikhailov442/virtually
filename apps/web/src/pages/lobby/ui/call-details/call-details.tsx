@@ -7,8 +7,10 @@ import { Box, Button, Heading, Text } from '@chakra-ui/react';
 import clsx from 'clsx';
 import { Eye, EyeOff, Mic, Video } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+
 import { useTranslations } from '@shared/i18n';
 import { Input, Tooltip } from '@shared/ui';
+
 import type { ICallLobby } from '@entities/call';
 
 interface CallDetailsProps {

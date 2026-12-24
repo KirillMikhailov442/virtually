@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from '@shared/i18n';
+
 import type { ICallLobby } from '@entities/call';
 
 const isSameDay = (a: Date, b: Date): boolean =>

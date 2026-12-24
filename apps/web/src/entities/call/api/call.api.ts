@@ -2,6 +2,7 @@ import { formatCallDuration } from '../lib/format-call-duration';
 import { CALLS } from '../model/calls.const';
 import { CALL_LOBBIES, DEFAULT_LOBBY_ID } from '../model/lobbies.const';
 import type { ICallCreateRequest, ICallLobby, ICallRecord } from '../types';
+
 import type { Locale } from '@shared/i18n';
 
 const MOCK_LATENCY_MS = 3000;

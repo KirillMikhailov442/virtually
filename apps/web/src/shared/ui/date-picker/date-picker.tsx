@@ -2,6 +2,7 @@ import s from './date-picker.module.scss';
 import { DatePicker as ChakraDatePicker, type DatePickerValueChangeDetails } from '@chakra-ui/react';
 import { parseDate } from '@internationalized/date';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
+
 import { useLocale } from '@shared/i18n';
 
 interface DatePickerProps {

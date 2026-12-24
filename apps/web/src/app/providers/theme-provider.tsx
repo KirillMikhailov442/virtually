@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+
 import { useThemeApply, useThemeSync } from '@shared/theme';
 
 interface ThemeProviderProps {

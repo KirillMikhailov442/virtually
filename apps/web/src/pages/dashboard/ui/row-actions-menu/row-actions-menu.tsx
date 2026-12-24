@@ -2,6 +2,7 @@ import { useRowActionItems } from '../../hooks/use-row-action-items';
 import s from './row-actions-menu.module.scss';
 import { IconButton, Menu, Portal } from '@chakra-ui/react';
 import { MoreVertical } from 'lucide-react';
+
 import { useTranslations } from '@shared/i18n';
 
 interface RowActionsMenuProps {

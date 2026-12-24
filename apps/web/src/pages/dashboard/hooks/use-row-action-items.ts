@@ -1,6 +1,7 @@
 import { getCallUrl } from '../lib/get-call-url';
 import type { IRowActionView } from '../types';
 import { ExternalLink, Share2 } from 'lucide-react';
+
 import { useTranslations } from '@shared/i18n';
 
 export const useRowActionItems = (callId: string): readonly IRowActionView[] => {

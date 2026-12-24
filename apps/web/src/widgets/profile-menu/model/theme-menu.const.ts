@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import { Monitor, Moon, Sun } from 'lucide-react';
+
 import { Theme } from '@shared/theme';
 
 export const THEME_ICONS: Record<Theme, typeof Moon> = {

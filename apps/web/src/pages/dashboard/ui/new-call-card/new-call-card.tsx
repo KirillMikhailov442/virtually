@@ -1,5 +1,6 @@
 import s from './new-call-card.module.scss';
 import { Box, Button, Heading, Text } from '@chakra-ui/react';
+
 import { useTranslations } from '@shared/i18n';
 import { ModalId, useModal } from '@shared/modal';
 

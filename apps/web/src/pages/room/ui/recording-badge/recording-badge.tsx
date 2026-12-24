@@ -1,5 +1,6 @@
 import s from './recording-badge.module.scss';
 import { Box } from '@chakra-ui/react';
+
 import { useTranslations } from '@shared/i18n';
 
 export const RecordingBadge = () => {

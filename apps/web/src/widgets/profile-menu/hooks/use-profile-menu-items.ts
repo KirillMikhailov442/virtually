@@ -1,6 +1,7 @@
 import { NEXT_THEME, THEME_ICONS, THEME_LABELS } from '../model/theme-menu.const';
 import type { IProfileMenuItemView } from '../types';
 import { Globe, UserRound } from 'lucide-react';
+
 import { Locale, useLocale, useTranslations } from '@shared/i18n';
 import { ModalId, useModal } from '@shared/modal';
 import { useTheme } from '@shared/theme';

@@ -1,6 +1,8 @@
 import i18next from 'i18next';
 import { useAtomValue, useSetAtom } from 'jotai';
+
 import '../lib/init-i18n';
+
 import { localeAtom } from '../model/lang.atoms';
 import type { Locale } from '../model/locales.const';
 

@@ -3,7 +3,9 @@ import s from './profile-menu.module.scss';
 import { Box, Menu, Portal } from '@chakra-ui/react';
 import clsx from 'clsx';
 import { LogOut } from 'lucide-react';
+
 import { useLocale, useTranslations } from '@shared/i18n';
+
 import { USER } from '@entities/user';
 
 export const ProfileMenu = () => {

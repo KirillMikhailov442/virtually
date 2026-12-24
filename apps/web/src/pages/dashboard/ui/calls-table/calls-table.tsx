@@ -2,7 +2,9 @@ import { RowActionsMenu } from '../row-actions-menu';
 import s from './calls-table.module.scss';
 import { Avatar, AvatarGroup, Box } from '@chakra-ui/react';
 import clsx from 'clsx';
+
 import { useLocale, useTranslations } from '@shared/i18n';
+
 import { formatCallDate, type ICallRecord } from '@entities/call';
 
 const MAX_AVATARS = 4;

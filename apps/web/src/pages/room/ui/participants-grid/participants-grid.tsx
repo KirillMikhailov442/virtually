@@ -10,8 +10,10 @@ import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
 import 'swiper/css';
 import 'swiper/css/pagination';
+
 import { useTranslations } from '@shared/i18n';
 
 interface ParticipantsGridProps {

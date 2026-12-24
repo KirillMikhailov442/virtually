@@ -2,9 +2,11 @@ import s from './join-call-card.module.scss';
 import { Box, Button, Heading } from '@chakra-ui/react';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
+
 import { RoutePath } from '@shared/config';
 import { useTranslations } from '@shared/i18n';
 import { Input } from '@shared/ui';
+
 import { DEFAULT_LOBBY_ID } from '@entities/call';
 
 export const JoinCallCard = () => {

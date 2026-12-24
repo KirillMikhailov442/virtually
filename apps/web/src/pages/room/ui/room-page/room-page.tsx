@@ -5,6 +5,7 @@ import { RoomHeader } from '../room-header';
 import s from './room-page.module.scss';
 import { Box } from '@chakra-ui/react';
 import { useNavigate, useSearch } from '@tanstack/react-router';
+
 import { RoutePath } from '@shared/config';
 import { useLocale, useTranslations } from '@shared/i18n';
 

@@ -6,9 +6,11 @@ import { Box, Button, Input } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
+
 import { useLocale, useTranslations } from '@shared/i18n';
 import { Modal, ModalId, useModal } from '@shared/modal';
 import { Field } from '@shared/ui';
+
 import { USER } from '@entities/user';
 
 export const ProfileModal = () => {

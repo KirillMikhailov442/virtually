@@ -1,5 +1,6 @@
 import { Button, Heading, Text, VStack } from '@chakra-ui/react';
 import type { ErrorComponentProps } from '@tanstack/react-router';
+
 import { useTranslations } from '@shared/i18n';
 
 export const RouteError = ({ error, reset }: ErrorComponentProps) => {

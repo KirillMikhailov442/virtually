@@ -1,4 +1,5 @@
 import type { ICallLobby } from '../types';
+
 import { Locale } from '@shared/i18n';
 
 const WEEKLY_SYNC = 'b1c2d3e4-f5a6-4b7c-8d9e-0a1b2c3d4e5f';

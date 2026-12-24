@@ -4,6 +4,7 @@ import { resolveConfirm } from '../../service';
 import type { IConfirmConfig } from '../../types';
 import { Modal } from '../modal';
 import { useEffect, useState } from 'react';
+
 import { useTranslations } from '@shared/i18n';
 
 export const ConfirmModal = () => {

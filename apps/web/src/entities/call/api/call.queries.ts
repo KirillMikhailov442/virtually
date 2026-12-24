@@ -2,6 +2,7 @@ import type { ICallCreateRequest } from '../types';
 import { CALL_MUTATION_KEYS, CALL_QUERY_KEYS } from './call-keys.const';
 import { createCall } from './call.api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+
 import type { Locale } from '@shared/i18n';
 
 export const useCreateCall = (locale: Locale) => {

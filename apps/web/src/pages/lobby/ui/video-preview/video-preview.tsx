@@ -5,6 +5,7 @@ import s from './video-preview.module.scss';
 import { Box, Button, Heading, Text } from '@chakra-ui/react';
 import clsx from 'clsx';
 import { Mic, MicOff, Video, VideoOff } from 'lucide-react';
+
 import { useTranslations } from '@shared/i18n';
 import { Tooltip } from '@shared/ui';
 

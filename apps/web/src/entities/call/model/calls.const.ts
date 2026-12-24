@@ -1,4 +1,5 @@
 import type { ICallRecord } from '../types';
+
 import { Locale } from '@shared/i18n';
 
 const RU_NAMES = ['Аня', 'Борис', 'Вера', 'Глеб', 'Даша', 'Егор', 'Женя', 'Кирилл'];

@@ -1,5 +1,7 @@
 import type { IRoomParticipant } from '../types';
+
 import { Locale } from '@shared/i18n';
+
 import { USER } from '@entities/user';
 
 const PILL_COLORS = ['#efb062', '#ff9486', '#8be269'] as const;

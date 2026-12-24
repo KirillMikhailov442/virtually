@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+
 import '@fontsource-variable/inter';
+
 import { App } from './app';
 import { ChakraProvider, QueryProvider, ThemeProvider } from './providers';
 import { registerServiceWorker } from './register-service-worker';

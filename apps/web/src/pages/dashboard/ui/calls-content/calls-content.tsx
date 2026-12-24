@@ -3,8 +3,10 @@ import { EmptyCalls } from '../empty-calls';
 import s from './calls-content.module.scss';
 import { Box } from '@chakra-ui/react';
 import { Video } from 'lucide-react';
+
 import { useTranslations } from '@shared/i18n';
 import { ModalId, useModal } from '@shared/modal';
+
 import type { ICallRecord } from '@entities/call';
 
 interface CallsContentProps {
