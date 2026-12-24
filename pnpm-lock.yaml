@@ -236,9 +236,9 @@ importers:
       '@tanstack/react-router':
         specifier: ^1.171.0
         version: 1.171.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      axios:
-        specifier: ^1.22.0
-        version: 1.22.0(debug@4.4.3)
+      '@virtually/http':
+        specifier: workspace:*
+        version: link:../../packages/http
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -336,6 +336,16 @@ importers:
       eslint:
         specifier: ^10.13.0
         version: 10.15.0(jiti@2.7.0)
+
+  packages/http:
+    dependencies:
+      axios:
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3)
+    devDependencies:
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
 
 packages:
 

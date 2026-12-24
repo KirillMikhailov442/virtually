@@ -5,5 +5,4 @@ export {
   getAccessToken,
   setAccessToken,
 } from './access-token.atoms';
-export { HttpStatus } from './http-status.const';
 export { notifySessionExpired, setSessionExpiredHandler } from './session-expired.model';

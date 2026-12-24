@@ -1,5 +1,5 @@
-import { HttpClient } from './http-client';
 import { clearAccessToken, getAccessToken, notifySessionExpired, setAccessToken } from './model';
+import { HttpClient } from '@virtually/http';
 
 export const virtuallyClient = new HttpClient({
   baseURL: '/api',

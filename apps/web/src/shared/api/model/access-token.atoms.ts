@@ -1,4 +1,4 @@
-import type { ITokenRefreshResponse } from '../types';
+import type { ITokenRefreshResponse } from '@virtually/http';
 import { atom, getDefaultStore } from 'jotai';
 
 const MS_PER_SECOND = 1000;
