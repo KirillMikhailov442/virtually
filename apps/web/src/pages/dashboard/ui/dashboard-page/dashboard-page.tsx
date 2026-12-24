@@ -2,11 +2,11 @@ import { callsQueryOptions } from '../../api/calls.queries';
 import { CallsContent } from '../calls-content';
 import { JoinCallCard } from '../join-call-card';
 import { NewCallCard } from '../new-call-card';
-import { ProfileMenu } from '../profile-menu';
 import s from './dashboard-page.module.scss';
 import { Box, Heading } from '@chakra-ui/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useLocale } from '@shared/i18n';
+import { ProfileMenu } from '@widgets/profile-menu';
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}icons/virtually-192.png`;
 
