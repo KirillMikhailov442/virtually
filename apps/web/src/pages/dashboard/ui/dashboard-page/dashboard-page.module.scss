@@ -18,11 +18,6 @@
   gap: 16px;
 }
 
-.logo {
-  border-radius: 10px;
-  flex-shrink: 0;
-}
-
 @include breakpoint-down(tablet) {
   .main {
     padding: 20px;
