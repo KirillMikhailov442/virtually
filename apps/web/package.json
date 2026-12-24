@@ -34,6 +34,7 @@
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.94.0",
     "react-i18next": "^18.0.4",
+    "swiper": "^14.5.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
