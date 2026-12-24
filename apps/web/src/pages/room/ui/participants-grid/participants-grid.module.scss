@@ -1,0 +1,108 @@
+.grid {
+  --room-gap: 16px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--room-gap);
+}
+
+.row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: var(--room-gap);
+  justify-content: center;
+}
+
+.row > * {
+  flex: 0 1 calc((100% - (var(--room-cols) - 1) * var(--room-gap)) / var(--room-cols));
+  min-width: 0;
+  min-height: 0;
+}
+
+.carousel {
+  --room-gap: 16px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.swiper {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+
+  :global(.swiper-wrapper) {
+    height: 100%;
+  }
+
+  :global(.swiper-slide) {
+    height: 100%;
+  }
+}
+
+.slide {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--room-gap);
+}
+
+.navButton {
+  position: absolute;
+  top: calc(50% - 8px);
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--chakra-colors-app-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chakra-colors-app-fg);
+}
+
+.navButton:hover {
+  background: var(--chakra-colors-app-hover);
+}
+
+.navButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+.carousel > .pagination {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 16px;
+
+  :global(.swiper-pagination-bullet) {
+    width: 8px;
+    height: 8px;
+    margin-inline: 3px;
+    border-radius: 50%;
+    background: var(--chakra-colors-app-outline);
+    opacity: 1;
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background: var(--chakra-colors-app-fg);
+  }
+}
