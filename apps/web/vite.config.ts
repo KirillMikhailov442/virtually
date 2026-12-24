@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, rootEnvDir, '');
   const devPort = envPort(process.env.WEB_DEV_PORT ?? env.WEB_DEV_PORT, 5173);
   const previewPort = envPort(process.env.WEB_PREVIEW_PORT ?? env.WEB_PREVIEW_PORT, 4173);
+  const apiProxyTarget = process.env.API_PROXY_TARGET ?? env.API_PROXY_TARGET ?? 'http://localhost:8000';
 
   return {
     base: '/app/',
@@ -29,6 +30,12 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       port: devPort,
+      proxy: {
+        '/api': {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
+      },
     },
     preview: {
       port: previewPort,
