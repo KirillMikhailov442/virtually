@@ -1,10 +1,11 @@
 import { queryClient } from '../providers/query-provider';
 import { dashboardRoute } from './dashboard-route';
 import { lobbyRoute } from './lobby-route';
+import { roomsRoute } from './rooms-route';
 import { rootRoute } from './root-route';
 import { createRouter } from '@tanstack/react-router';
 
-const routeTree = rootRoute.addChildren([dashboardRoute, lobbyRoute]);
+const routeTree = rootRoute.addChildren([dashboardRoute, lobbyRoute, roomsRoute]);
 
 export const router = createRouter({
   routeTree,
