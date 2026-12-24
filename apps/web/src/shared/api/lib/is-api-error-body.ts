@@ -5,7 +5,7 @@ export const isApiErrorBody = (data: unknown): data is IApiErrorBody => {
     return false;
   }
 
-  const error = (data as Record<string, unknown>).error;
+  const body = data as Record<string, unknown>;
 
-  return typeof error === 'object' && error !== null && typeof (error as Record<string, unknown>).code === 'string';
+  return typeof body.statusCode === 'number' && typeof body.code === 'string' && typeof body.message === 'string';
 };

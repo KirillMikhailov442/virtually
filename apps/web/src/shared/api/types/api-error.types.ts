@@ -1,8 +1,14 @@
 export interface IApiErrorDetail {
+  field: string;
   code: string;
-  message?: string;
+  message: string;
 }
 
 export interface IApiErrorBody {
-  error: IApiErrorDetail;
+  statusCode: number;
+  code: string;
+  path: string;
+  timestamp?: string;
+  message: string;
+  details?: IApiErrorDetail[] | null;
 }

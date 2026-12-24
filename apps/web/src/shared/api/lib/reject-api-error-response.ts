@@ -4,7 +4,7 @@ import type { AxiosResponse } from 'axios';
 
 export const rejectApiErrorResponse = (response: AxiosResponse): AxiosResponse | Promise<AxiosResponse> => {
   if (isApiErrorBody(response.data)) {
-    return Promise.reject(new ApiError(response.data, response.status));
+    return Promise.reject(new ApiError(response.data));
   }
 
   return response;

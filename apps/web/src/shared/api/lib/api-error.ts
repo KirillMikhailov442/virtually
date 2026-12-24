@@ -1,14 +1,18 @@
-import type { IApiErrorBody } from '../types';
+import type { IApiErrorBody, IApiErrorDetail } from '../types';
 
 export class ApiError extends Error {
   public readonly code: string;
-  public readonly status?: number;
+  public readonly statusCode: number;
+  public readonly path: string;
+  public readonly details: readonly IApiErrorDetail[] | null;
 
-  constructor(body: IApiErrorBody, status?: number) {
-    super(body.error.message ?? body.error.code);
+  constructor(body: IApiErrorBody) {
+    super(body.message);
 
     this.name = 'ApiError';
-    this.code = body.error.code;
-    this.status = status;
+    this.code = body.code;
+    this.statusCode = body.statusCode;
+    this.path = body.path;
+    this.details = body.details ?? null;
   }
 }

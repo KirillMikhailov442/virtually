@@ -1,5 +1,6 @@
-import { rejectApiErrorResponse } from './lib';
+import { createAuthorizationHeaderInterceptor, rejectApiErrorResponse, toApiError } from './lib';
 import { HttpStatus } from './model';
+import type { ITokenRefreshResponse } from './types';
 import axios, {
   type AxiosError,
   type AxiosInstance,
@@ -10,6 +11,7 @@ import axios, {
 
 declare module 'axios' {
   export interface AxiosRequestConfig {
+    requiresAuth?: boolean;
     tokenRefreshAttempted?: boolean;
   }
 }
@@ -17,9 +19,13 @@ declare module 'axios' {
 export type HttpClientConfig = CreateAxiosDefaults<unknown> & {
   baseURL: string;
   refreshPath?: string;
+  getAccessToken?: () => string | null;
+  onTokenRefreshed?: (tokens: ITokenRefreshResponse) => void;
   isSessionActive?: () => boolean;
   onSessionExpired?: () => void;
 };
+
+const NO_ACCESS_TOKEN = (): null => null;
 
 export class HttpClient {
   public instance: AxiosInstance;
@@ -31,6 +37,9 @@ export class HttpClient {
     this.config = config;
 
     this.instance = axios.create(config);
+    this.instance.interceptors.request.use(
+      createAuthorizationHeaderInterceptor(config.getAccessToken ?? NO_ACCESS_TOKEN),
+    );
     this.instance.interceptors.response.use(rejectApiErrorResponse);
     this.instance.interceptors.response.use(undefined, this.handleResponseError.bind(this));
   }
@@ -74,11 +83,12 @@ export class HttpClient {
     if (
       error.response?.status !== HttpStatus.Unauthorized ||
       requestConfig === undefined ||
+      requestConfig.requiresAuth === false ||
       requestConfig.tokenRefreshAttempted === true ||
       refreshPath === undefined ||
       this.config.isSessionActive?.() === false
     ) {
-      throw error;
+      throw toApiError(error);
     }
 
     try {
@@ -86,16 +96,26 @@ export class HttpClient {
     } catch {
       this.config.onSessionExpired?.();
 
-      throw error;
+      throw toApiError(error);
     }
 
     return this.instance.request<unknown>({ ...requestConfig, tokenRefreshAttempted: true });
   }
 
   private refreshOnce(refreshPath: string): Promise<unknown> {
-    this.refreshPromise ??= this.instance.get(refreshPath, { tokenRefreshAttempted: true }).finally(() => {
-      this.refreshPromise = null;
-    });
+    this.refreshPromise ??= this.instance
+      .post<ITokenRefreshResponse>(refreshPath, undefined, {
+        requiresAuth: false,
+        tokenRefreshAttempted: true,
+      })
+      .then((response) => {
+        this.config.onTokenRefreshed?.(response.data);
+
+        return response;
+      })
+      .finally(() => {
+        this.refreshPromise = null;
+      });
 
     return this.refreshPromise;
   }
