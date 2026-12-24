@@ -23,13 +23,13 @@ const waitFor = (signal?: AbortSignal): Promise<void> =>
     });
   });
 
-export const fetchCalls = async (locale: Locale, signal?: AbortSignal): Promise<readonly ICallRecord[]> => {
+export const callsFetch = async (locale: Locale, signal?: AbortSignal): Promise<readonly ICallRecord[]> => {
   await waitFor(signal);
 
   return CALLS[locale];
 };
 
-export const createCall = async (request: ICallCreateRequest, locale: Locale): Promise<ICallRecord> => {
+export const createCallFetch = async (request: ICallCreateRequest, locale: Locale): Promise<ICallRecord> => {
   await waitFor();
 
   const record: ICallRecord = {
@@ -47,7 +47,7 @@ export const createCall = async (request: ICallCreateRequest, locale: Locale): P
   return record;
 };
 
-export const fetchCallLobby = async (callId: string, locale: Locale, signal?: AbortSignal): Promise<ICallLobby> => {
+export const callLobbyFetch = async (callId: string, locale: Locale, signal?: AbortSignal): Promise<ICallLobby> => {
   await waitFor(signal);
 
   return CALL_LOBBIES[locale][callId] ?? CALL_LOBBIES[locale][DEFAULT_LOBBY_ID];

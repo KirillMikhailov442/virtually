@@ -2,10 +2,10 @@ import { queryOptions } from '@tanstack/react-query';
 
 import type { Locale } from '@shared/i18n';
 
-import { CALL_QUERY_KEYS, fetchCallLobby } from '@entities/call';
+import { callLobbyFetch, callLobbyKeys } from '@entities/call';
 
 export const lobbyQueryOptions = (callId: string, locale: Locale) =>
   queryOptions({
-    queryKey: CALL_QUERY_KEYS.lobby(callId, locale),
-    queryFn: ({ signal }) => fetchCallLobby(callId, locale, signal),
+    queryKey: callLobbyKeys.byId(callId, locale),
+    queryFn: ({ signal }) => callLobbyFetch(callId, locale, signal),
   });
