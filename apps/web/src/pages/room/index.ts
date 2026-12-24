@@ -1,3 +1,3 @@
-export { ROOM_PARAMS_SCHEMA } from './model/room-params.const';
-export { ROOM_SEARCH_SCHEMA } from './model/room-search.const';
+export { roomParamsSchema } from './model/room-params.const';
+export { roomSearchSchema } from './model/room-search.const';
 export { RoomPage } from './ui';
