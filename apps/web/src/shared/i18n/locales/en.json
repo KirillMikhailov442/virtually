@@ -112,6 +112,22 @@
     "join": "Join",
     "joining": "Joining…"
   },
+  "room": {
+    "title": "Navigating the path to success.",
+    "recording": "Recording",
+    "menu": "Menu",
+    "micOnLabel": "Microphone on",
+    "micOffLabel": "Microphone off",
+    "cameraOnLabel": "Camera on",
+    "cameraOffLabel": "Camera off",
+    "share": "Share screen",
+    "more": "More",
+    "leave": "Leave call",
+    "chat": "Chat",
+    "reactions": "Reactions",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide"
+  },
   "errors": {
     "title": "Failed to load the page",
     "description": "Something went wrong. Please try again.",
