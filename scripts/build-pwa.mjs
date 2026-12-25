@@ -21,7 +21,7 @@ const builds = {
     prefix: "/app/",
     assetDirectory: "assets",
     documents: { "/app/": "index.html" },
-    publicFiles: ["manifest.webmanifest", "favicon.ico"],
+    publicFiles: ["manifest.webmanifest", "favicon.ico", "virtually-icon.svg"],
   },
 };
 
