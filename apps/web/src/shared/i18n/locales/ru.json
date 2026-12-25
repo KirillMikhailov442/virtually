@@ -68,6 +68,7 @@
     "email": "Почта",
     "password": "Пароль",
     "submit": "Войти",
+    "submitting": "Вход…",
     "noAccount": "Нет аккаунта?",
     "signUpLink": "Зарегистрироваться",
     "placeholders": {
@@ -79,7 +80,10 @@
       "emailTooLong": "Не более 254 символов",
       "emailInvalid": "Некорректная почта",
       "passwordRequired": "Укажите пароль",
-      "passwordTooLong": "Не более {{max}} символов"
+      "passwordTooLong": "Не более {{max}} символов",
+      "invalidCredentials": "Неверная почта или пароль",
+      "emailNotConfirmed": "Почта ещё не подтверждена",
+      "submitFailed": "Не удалось войти. Попробуйте ещё раз."
     }
   },
   "passwordInput": {

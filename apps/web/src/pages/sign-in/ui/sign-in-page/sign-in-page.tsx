@@ -3,19 +3,45 @@ import s from './sign-in-page.module.scss';
 import { Box, Button, Heading, Input, Text } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from '@tanstack/react-router';
+import { ApiError, ApiErrorCode } from '@virtually/http';
+import type { TFunction } from 'i18next';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { RoutePath } from '@shared/config';
 import { useTranslations } from '@shared/i18n';
-import { AppLogo, Field, PasswordInput } from '@shared/ui';
+import { AppLogo, Field, PasswordInput, toaster } from '@shared/ui';
 
+import { useLogin } from '@entities/session';
 import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '@entities/user';
+
+const getSignInErrorTitle = (error: unknown, t: TFunction): string => {
+  if (error instanceof ApiError) {
+    if (error.code === ApiErrorCode.InvalidCredentials) {
+      return t('signIn.errors.invalidCredentials');
+    }
+
+    if (error.code === ApiErrorCode.EmailNotConfirmed) {
+      return t('signIn.errors.emailNotConfirmed');
+    }
+  }
+
+  return t('signIn.errors.submitFailed');
+};
+
+const getSignInSubmitLabel = (isPending: boolean, t: TFunction): string => {
+  if (isPending) {
+    return t('signIn.submitting');
+  }
+
+  return t('signIn.submit');
+};
 
 export const SignInPage = () => {
   const t = useTranslations();
   const navigate = useNavigate();
   const schema = useMemo(() => signInSchema(t), [t]);
+  const loginMutation = useLogin();
 
   const {
     register,
@@ -26,8 +52,23 @@ export const SignInPage = () => {
     defaultValues: { email: '', password: '' },
   });
 
-  const submit = (): void => {
-    void navigate({ to: RoutePath.Dashboard });
+  const submit = async (values: SignInFormValues): Promise<void> => {
+    try {
+      await loginMutation.mutateAsync(values);
+      await navigate({ to: RoutePath.Dashboard });
+    } catch (error) {
+      let description: string | undefined;
+
+      if (error instanceof ApiError && error.code === ApiErrorCode.ValidationError && error.details !== null) {
+        description = error.details.map((detail) => detail.message).join('; ');
+      }
+
+      toaster.create({
+        title: getSignInErrorTitle(error, t),
+        description,
+        type: 'error',
+      });
+    }
   };
 
   const goToSignUp = (): void => {
@@ -69,6 +110,7 @@ export const SignInPage = () => {
               bg="app.accent"
               borderRadius="var(--v-radius-control)"
               color="app.onAccent"
+              disabled={loginMutation.isPending}
               fontSize="15px"
               fontWeight="600"
               height="var(--v-control)"
@@ -76,7 +118,7 @@ export const SignInPage = () => {
               type="submit"
               whiteSpace="nowrap"
             >
-              {t('signIn.submit')}
+              {getSignInSubmitLabel(loginMutation.isPending, t)}
             </Button>
           </form>
           <Text color="app.muted" fontSize="14px" margin={0} textAlign="center">

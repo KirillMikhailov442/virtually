@@ -68,6 +68,7 @@
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
+    "submitting": "Signing in…",
     "noAccount": "No account yet?",
     "signUpLink": "Sign up",
     "placeholders": {
@@ -79,7 +80,10 @@
       "emailTooLong": "Up to 254 characters",
       "emailInvalid": "Invalid email",
       "passwordRequired": "Enter a password",
-      "passwordTooLong": "Up to {{max}} characters"
+      "passwordTooLong": "Up to {{max}} characters",
+      "invalidCredentials": "Invalid email or password",
+      "emailNotConfirmed": "Email is not confirmed yet",
+      "submitFailed": "Could not sign in. Please try again."
     }
   },
   "passwordInput": {
