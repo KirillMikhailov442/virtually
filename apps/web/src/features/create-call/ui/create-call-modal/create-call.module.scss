@@ -8,31 +8,17 @@
   min-width: 0;
 }
 
-.linkRow {
-  position: relative;
+.dateTimeRow {
+  display: flex;
+  gap: 8px;
+}
+
+.dateTimeRow > :first-child {
+  flex: 1;
   min-width: 0;
 }
 
-.linkButton {
-  position: absolute;
-  right: 4px;
-  top: 4px;
-  height: 36px;
-}
-
-.linkRow input {
-  padding-right: 116px;
-}
-
-.record {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-}
-
-.recordInput {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--chakra-colors-app-accent);
+.dateTimeRow > :last-child {
+  flex: 0 0 112px;
+  min-width: 0;
 }

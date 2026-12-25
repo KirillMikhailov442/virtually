@@ -136,23 +136,29 @@
   },
   "createCall": {
     "nameLabel": "Название",
-    "dateLabel": "Дата",
     "datePlaceholder": "Выберите дату",
-    "fromLabel": "Начало",
-    "toLabel": "Конец",
-    "timePlaceholder": "ЧЧ:ММ",
-    "linkLabel": "Ссылка-приглашение",
-    "copy": "Копировать",
-    "recordLabel": "Записывать звонок",
     "schedule": "Запланировать",
     "startNow": "Начать сейчас",
     "errors": {
       "nameRequired": "Укажите название звонка",
+      "nameTooLong": "Название не должно превышать 255 символов",
       "dateInvalid": "Некорректная дата",
-      "datePast": "Дата не может быть в прошлом",
       "timeInvalid": "Введите время в формате ЧЧ:ММ",
-      "timeOrder": "Конец должен быть позже начала"
-    }
+      "timeOrder": "Конец должен быть позже начала",
+      "participantsRange": "Укажите от 1 до 3 участников",
+      "startPast": "Время начала уже прошло",
+      "durationTooShort": "Звонок должен длиться не меньше часа",
+      "createFailed": "Не удалось создать звонок"
+    },
+    "maxParticipantsLabel": "Макс. участников",
+    "passwordLabel": "Пароль (необязательно)",
+    "passwordPlaceholder": "Необязательно",
+    "nowHint": "Звонок начнётся сразу после создания. Поля даты и времени не используются.",
+    "startLabel": "Начало",
+    "endLabel": "Конец",
+    "startTimeLabel": "Время начала",
+    "endTimeLabel": "Время окончания",
+    "namePlaceholder": "Например, планирование спринта"
   },
   "confirm": {
     "title": "Подтвердите действие",

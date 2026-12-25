@@ -136,23 +136,29 @@
   },
   "createCall": {
     "nameLabel": "Title",
-    "dateLabel": "Date",
     "datePlaceholder": "Select a date",
-    "fromLabel": "Start",
-    "toLabel": "End",
-    "timePlaceholder": "HH:MM",
-    "linkLabel": "Invite link",
-    "copy": "Copy",
-    "recordLabel": "Record the call",
     "schedule": "Schedule",
     "startNow": "Start now",
     "errors": {
       "nameRequired": "Enter the call title",
+      "nameTooLong": "The title cannot be longer than 255 characters",
       "dateInvalid": "Invalid date",
-      "datePast": "The date cannot be in the past",
       "timeInvalid": "Enter the time as HH:MM",
-      "timeOrder": "End must be later than start"
-    }
+      "timeOrder": "End must be later than start",
+      "participantsRange": "Enter from 1 to 3 participants",
+      "startPast": "The start time has already passed",
+      "durationTooShort": "The call must last at least one hour",
+      "createFailed": "Couldn't create the call"
+    },
+    "maxParticipantsLabel": "Max participants",
+    "passwordLabel": "Password (optional)",
+    "passwordPlaceholder": "Optional",
+    "nowHint": "The call starts immediately after creation. Date and time are not used.",
+    "startLabel": "Start",
+    "endLabel": "End",
+    "startTimeLabel": "Start time",
+    "endTimeLabel": "End time",
+    "namePlaceholder": "e.g. Sprint planning"
   },
   "confirm": {
     "title": "Confirm the action",
