@@ -8,7 +8,15 @@ import { restoreSession, sessionAtom } from '@entities/session';
 export const requireGuestGuard = async (): Promise<void> => {
   await restoreSession();
 
-  if (getDefaultStore().get(sessionAtom).isAuthorized) {
-    throw redirect({ to: RoutePath.Dashboard, replace: true });
+  const session = getDefaultStore().get(sessionAtom);
+
+  if (!session.isAuthorized) {
+    return;
   }
+
+  if (session.user !== null && !session.user.isConfirmedEmail) {
+    throw redirect({ to: RoutePath.CheckEmail, replace: true });
+  }
+
+  throw redirect({ to: RoutePath.Dashboard, replace: true });
 };

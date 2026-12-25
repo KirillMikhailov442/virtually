@@ -13,14 +13,14 @@ import {
 
 export const signUpSchema = (t: TFunction) =>
   z.object({
-    firstName: z
+    name: z
       .string()
-      .min(1, t('signUp.errors.firstNameRequired'))
+      .min(1, t('signUp.errors.nameRequired'))
       .max(MAX_NAME_LENGTH, t('signUp.errors.nameTooLong'))
       .regex(NAME_PATTERN, t('signUp.errors.nameInvalid')),
-    lastName: z
+    surname: z
       .string()
-      .min(1, t('signUp.errors.lastNameRequired'))
+      .min(1, t('signUp.errors.surnameRequired'))
       .max(MAX_NAME_LENGTH, t('signUp.errors.nameTooLong'))
       .regex(NAME_PATTERN, t('signUp.errors.nameInvalid')),
     email: z

@@ -1,7 +1,7 @@
 import { currentUserAtom, resetSessionAtom } from '../model/session.atoms';
-import type { ILoginRequest } from '../types';
+import type { ILoginRequest, IRegisterRequest } from '../types';
 import { AuthMutationKeys } from './auth-keys.const';
-import { loginFetch, logoutAllFetch, logoutFetch } from './auth.api';
+import { loginFetch, logoutAllFetch, logoutFetch, registerFetch } from './auth.api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSetAtom } from 'jotai';
 
@@ -36,6 +36,24 @@ export const useLogin = () => {
       }
 
       setCurrentUser(null);
+    },
+  });
+};
+
+export const useRegister = () => {
+  const setCurrentUser = useSetAtom(currentUserAtom);
+
+  return useMutation({
+    mutationKey: [AuthMutationKeys.Register],
+    mutationFn: async (request: IRegisterRequest) => {
+      const response = await registerFetch(request);
+
+      setAccessToken(response);
+
+      return response.user;
+    },
+    onSuccess: (user) => {
+      setCurrentUser(user);
     },
   });
 };

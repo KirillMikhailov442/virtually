@@ -1,4 +1,7 @@
-export { meFetch } from './api/user.api';
+export { meFetch, resendEmailConfirmationFetch } from './api/user.api';
+export { UserMutationKeys } from './api/user-keys.const';
+export { useResendEmailConfirmation } from './api/user.mutations';
+export { useEmailConfirmationCooldown } from './hooks/use-email-confirmation-cooldown';
 export { USER } from './model/user.const';
 export { RoleType } from './model/role-type.const';
 export {
@@ -10,4 +13,4 @@ export {
   PASSWORD_DIGIT_PATTERN,
   PASSWORD_LETTER_PATTERN,
 } from './model/user-rules.const';
-export type { IUser, IUserResponse } from './types';
+export type { ConfirmEmailStatus, IConfirmEmailRequest, IConfirmEmailResponse, IUser, IUserResponse } from './types';

@@ -32,32 +32,35 @@
   },
   "signUp": {
     "title": "Create account",
-    "firstName": "First name",
-    "lastName": "Last name",
+    "name": "First name",
+    "surname": "Last name",
     "email": "Email",
     "password": "Password",
     "submit": "Sign up",
+    "submitting": "Signing up…",
     "hasAccount": "Already have an account?",
     "signInLink": "Sign in",
     "placeholders": {
-      "firstName": "John",
-      "lastName": "Doe",
+      "name": "John",
+      "surname": "Doe",
       "email": "name@example.com",
       "password": "At least {{min}} characters"
     },
     "errors": {
-      "firstNameRequired": "Enter your first name",
-      "lastNameRequired": "Enter your last name",
+      "nameRequired": "Enter your first name",
+      "surnameRequired": "Enter your last name",
       "nameTooLong": "Up to 50 characters",
       "nameInvalid": "Letters, spaces and hyphens only",
       "emailRequired": "Enter your email",
       "emailTooLong": "Up to 254 characters",
       "emailInvalid": "Invalid email",
+      "emailAlreadyExists": "This email is already registered",
       "passwordRequired": "Enter a password",
       "passwordTooShort": "At least {{min}} characters",
       "passwordTooLong": "Up to {{max}} characters",
       "passwordNoLetter": "Add at least one letter",
-      "passwordNoDigit": "Add at least one digit"
+      "passwordNoDigit": "Add at least one digit",
+      "submitFailed": "Could not sign up. Please try again."
     }
   },
   "signIn": {
@@ -87,6 +90,13 @@
     "description": "We sent you an email with a confirmation link. Open it to activate your account.",
     "descriptionWithEmail": "We sent an email to {{email}}. Open the link in it to activate your account.",
     "spamHint": "Don't see the email? Check your spam folder.",
+    "resend": "Resend email",
+    "resendIn": "Resend in {{time}}",
+    "resending": "Sending…",
+    "resendSuccess": "Email sent",
+    "resendTooOften": "The email was sent recently. Please try again later.",
+    "alreadyConfirmed": "Email is already confirmed",
+    "resendFailed": "Could not send the email. Please try again.",
     "back": "Back to sign up"
   },
   "modal": {

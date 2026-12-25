@@ -3,31 +3,64 @@ import s from './sign-up-page.module.scss';
 import { Box, Button, Heading, Input, Text } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from '@tanstack/react-router';
+import { ApiError, ApiErrorCode } from '@virtually/http';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { RoutePath } from '@shared/config';
 import { useTranslations } from '@shared/i18n';
-import { AppLogo, Field, PasswordInput } from '@shared/ui';
+import { AppLogo, Field, PasswordInput, toaster } from '@shared/ui';
 
-import { MAX_EMAIL_LENGTH, MAX_NAME_LENGTH, MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from '@entities/user';
+import { useRegister } from '@entities/session';
+import {
+  MAX_EMAIL_LENGTH,
+  MAX_NAME_LENGTH,
+  MAX_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  useEmailConfirmationCooldown,
+} from '@entities/user';
 
 export const SignUpPage = () => {
   const t = useTranslations();
   const navigate = useNavigate();
   const schema = useMemo(() => signUpSchema(t), [t]);
+  const registerMutation = useRegister();
+  const { startCooldown } = useEmailConfirmationCooldown();
 
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<SignUpFormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { firstName: '', lastName: '', email: '', password: '' },
+    defaultValues: { name: '', surname: '', email: '', password: '' },
   });
 
-  const submit = (values: SignUpFormValues): void => {
-    void navigate({ to: RoutePath.CheckEmail, search: { email: values.email } });
+  const submit = async (values: SignUpFormValues): Promise<void> => {
+    try {
+      await registerMutation.mutateAsync(values);
+      startCooldown();
+      await navigate({ to: RoutePath.CheckEmail });
+    } catch (error) {
+      if (error instanceof ApiError && error.code === ApiErrorCode.EmailAlreadyExists) {
+        setError('email', { message: t('signUp.errors.emailAlreadyExists') });
+
+        return;
+      }
+
+      let description: string | undefined;
+
+      if (error instanceof ApiError && error.code === ApiErrorCode.ValidationError && error.details !== null) {
+        description = error.details.map((detail) => detail.message).join('; ');
+      }
+
+      toaster.create({
+        title: t('signUp.errors.submitFailed'),
+        description,
+        type: 'error',
+      });
+    }
   };
 
   const goToSignIn = (): void => {
@@ -46,22 +79,22 @@ export const SignUpPage = () => {
           </Heading>
           <form className={s.form} noValidate onSubmit={handleSubmit(submit)}>
             <Box className={s.nameRow}>
-              <Field error={errors.firstName?.message} htmlFor="sign-up-first-name" label={t('signUp.firstName')}>
+              <Field error={errors.name?.message} htmlFor="sign-up-name" label={t('signUp.name')}>
                 <Input
                   autoComplete="given-name"
-                  id="sign-up-first-name"
+                  id="sign-up-name"
                   maxLength={MAX_NAME_LENGTH}
-                  placeholder={t('signUp.placeholders.firstName')}
-                  {...register('firstName')}
+                  placeholder={t('signUp.placeholders.name')}
+                  {...register('name')}
                 />
               </Field>
-              <Field error={errors.lastName?.message} htmlFor="sign-up-last-name" label={t('signUp.lastName')}>
+              <Field error={errors.surname?.message} htmlFor="sign-up-surname" label={t('signUp.surname')}>
                 <Input
                   autoComplete="family-name"
-                  id="sign-up-last-name"
+                  id="sign-up-surname"
                   maxLength={MAX_NAME_LENGTH}
-                  placeholder={t('signUp.placeholders.lastName')}
-                  {...register('lastName')}
+                  placeholder={t('signUp.placeholders.surname')}
+                  {...register('surname')}
                 />
               </Field>
             </Box>
@@ -89,6 +122,7 @@ export const SignUpPage = () => {
               bg="app.accent"
               borderRadius="var(--v-radius-control)"
               color="app.onAccent"
+              disabled={registerMutation.isPending}
               fontSize="15px"
               fontWeight="600"
               height="var(--v-control)"
@@ -96,7 +130,7 @@ export const SignUpPage = () => {
               type="submit"
               whiteSpace="nowrap"
             >
-              {t('signUp.submit')}
+              {registerMutation.isPending ? t('signUp.submitting') : t('signUp.submit')}
             </Button>
           </form>
           <Text color="app.muted" fontSize="14px" margin={0} textAlign="center">

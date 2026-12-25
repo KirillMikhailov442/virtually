@@ -32,32 +32,35 @@
   },
   "signUp": {
     "title": "Создать аккаунт",
-    "firstName": "Имя",
-    "lastName": "Фамилия",
+    "name": "Имя",
+    "surname": "Фамилия",
     "email": "Почта",
     "password": "Пароль",
     "submit": "Зарегистрироваться",
+    "submitting": "Регистрация…",
     "hasAccount": "Уже есть аккаунт?",
     "signInLink": "Войти",
     "placeholders": {
-      "firstName": "Иван",
-      "lastName": "Иванов",
+      "name": "Иван",
+      "surname": "Иванов",
       "email": "name@example.com",
       "password": "Не менее {{min}} символов"
     },
     "errors": {
-      "firstNameRequired": "Укажите имя",
-      "lastNameRequired": "Укажите фамилию",
+      "nameRequired": "Укажите имя",
+      "surnameRequired": "Укажите фамилию",
       "nameTooLong": "Не более 50 символов",
       "nameInvalid": "Только буквы, пробелы и дефис",
       "emailRequired": "Укажите почту",
       "emailTooLong": "Не более 254 символов",
       "emailInvalid": "Некорректная почта",
+      "emailAlreadyExists": "Почта уже зарегистрирована",
       "passwordRequired": "Укажите пароль",
       "passwordTooShort": "Минимум {{min}} символов",
       "passwordTooLong": "Не более {{max}} символов",
       "passwordNoLetter": "Добавьте хотя бы одну букву",
-      "passwordNoDigit": "Добавьте хотя бы одну цифру"
+      "passwordNoDigit": "Добавьте хотя бы одну цифру",
+      "submitFailed": "Не удалось зарегистрироваться. Попробуйте ещё раз."
     }
   },
   "signIn": {
@@ -87,6 +90,13 @@
     "description": "Мы отправили письмо со ссылкой для подтверждения. Перейдите по ней, чтобы активировать аккаунт.",
     "descriptionWithEmail": "Мы отправили письмо на {{email}}. Перейдите по ссылке в письме, чтобы активировать аккаунт.",
     "spamHint": "Не видите письмо? Проверьте папку «Спам».",
+    "resend": "Отправить письмо ещё раз",
+    "resendIn": "Отправить повторно через {{time}}",
+    "resending": "Отправляем…",
+    "resendSuccess": "Письмо отправлено",
+    "resendTooOften": "Письмо уже отправляли недавно. Попробуйте позже.",
+    "alreadyConfirmed": "Почта уже подтверждена",
+    "resendFailed": "Не удалось отправить письмо. Попробуйте ещё раз.",
     "back": "Назад к регистрации"
   },
   "modal": {

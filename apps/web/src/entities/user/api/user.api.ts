@@ -7,3 +7,7 @@ export const meFetch = async (signal?: AbortSignal): Promise<IUserResponse> => {
 
   return response.data;
 };
+
+export const resendEmailConfirmationFetch = async (signal?: AbortSignal): Promise<void> => {
+  await virtuallyClient.post('/v1/users/me/email-confirmation/resend', undefined, { signal });
+};
