@@ -1,0 +1,38 @@
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #6b7280;
+  color: #ffffff;
+}
+
+.chrome {
+  background: #1a9c55;
+}
+
+.firefox {
+  background: #e66000;
+}
+
+.safari {
+  background: #007aff;
+}
+
+.apple {
+  background: #555555;
+}
+
+.windows {
+  background: #0078d4;
+}
+
+.android {
+  background: #269e48;
+}
+
+.linux {
+  background: #b88700;
+}

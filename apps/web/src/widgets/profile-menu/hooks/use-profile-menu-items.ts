@@ -1,7 +1,7 @@
 import { NEXT_THEME, THEME_ICONS, THEME_LABELS } from '../model/theme-menu.const';
 import type { IProfileMenuItems, IProfileMenuItemView } from '../types';
 import { useNavigate } from '@tanstack/react-router';
-import { Globe, LogIn, LogOut, Plus, UserRound } from 'lucide-react';
+import { Globe, LogIn, LogOut, MonitorSmartphone, Plus, UserRound } from 'lucide-react';
 
 import { RoutePath } from '@shared/config';
 import { Locale, useLocale, useTranslations } from '@shared/i18n';
@@ -26,6 +26,7 @@ export const useProfileMenuItems = (): IProfileMenuItems => {
   const { theme, setTheme } = useTheme();
   const isTablet = useIsTablet();
   const { open: openProfile } = useModal(ModalId.Profile);
+  const { open: openSessions } = useModal(ModalId.Sessions);
   const { open: openCreateCall } = useModal(ModalId.CallCreate);
   const { open: openJoinCall } = useModal(ModalId.CallJoin);
   const logoutMutation = useLogout();
@@ -66,6 +67,13 @@ export const useProfileMenuItems = (): IProfileMenuItems => {
       closeOnSelect: true,
       dividerBefore: isTablet,
       onSelect: openProfile,
+    },
+    {
+      id: 'sessions',
+      label: t('sessions.title'),
+      icon: MonitorSmartphone,
+      closeOnSelect: true,
+      onSelect: openSessions,
     },
     {
       id: 'language',

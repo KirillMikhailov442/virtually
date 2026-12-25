@@ -33,6 +33,30 @@
       "submitFailed": "Could not save the profile. Please try again."
     }
   },
+  "sessions": {
+    "title": "Active sessions",
+    "current": "Current",
+    "firstSignIn": "First sign-in: {{date}}",
+    "lastActive": "Last active: {{date}}",
+    "signOut": "Sign out",
+    "signOutAll": "Sign out all sessions",
+    "unknownBrowser": "Unknown browser",
+    "unknownDevice": "Unknown device",
+    "deviceDesktop": "Desktop",
+    "deviceTablet": "Tablet",
+    "deviceMobile": "Mobile",
+    "loading": "Loading sessions",
+    "loadMore": "Show more",
+    "loadingMore": "Loading…",
+    "empty": "No active sessions",
+    "loadFailed": "Could not load sessions.",
+    "signedOut": "Session signed out",
+    "signOutFailed": "Could not sign out the session. Please try again.",
+    "confirmSignOutTitle": "Sign out this session?",
+    "confirmSignOutDescription": "{{device}} will be signed out of your account.",
+    "confirmSignOutAllTitle": "Sign out all sessions?",
+    "confirmSignOutAllDescription": "All active sessions, including this one, will be terminated."
+  },
   "signUp": {
     "title": "Create account",
     "name": "First name",

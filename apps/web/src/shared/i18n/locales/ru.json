@@ -33,6 +33,30 @@
       "submitFailed": "Не удалось сохранить профиль. Попробуйте ещё раз."
     }
   },
+  "sessions": {
+    "title": "Активные сессии",
+    "current": "Текущая",
+    "firstSignIn": "Первый вход: {{date}}",
+    "lastActive": "Последняя активность: {{date}}",
+    "signOut": "Выйти",
+    "signOutAll": "Выйти из всех сессий",
+    "unknownBrowser": "Неизвестный браузер",
+    "unknownDevice": "Неизвестное устройство",
+    "deviceDesktop": "Компьютер",
+    "deviceTablet": "Планшет",
+    "deviceMobile": "Смартфон",
+    "loading": "Загрузка сессий",
+    "loadMore": "Показать ещё",
+    "loadingMore": "Загрузка…",
+    "empty": "Активных сессий нет",
+    "loadFailed": "Не удалось загрузить сессии.",
+    "signedOut": "Сессия завершена",
+    "signOutFailed": "Не удалось завершить сессию. Попробуйте ещё раз.",
+    "confirmSignOutTitle": "Завершить эту сессию?",
+    "confirmSignOutDescription": "Устройство {{device}} будет отключено от аккаунта.",
+    "confirmSignOutAllTitle": "Выйти из всех сессий?",
+    "confirmSignOutAllDescription": "Все активные сессии, включая текущую, будут завершены."
+  },
   "signUp": {
     "title": "Создать аккаунт",
     "name": "Имя",

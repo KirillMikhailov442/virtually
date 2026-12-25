@@ -29,6 +29,7 @@ export const ConfirmModal = () => {
         applyText: displayedConfig?.apply ?? t('confirm.apply'),
         cancelText: displayedConfig?.cancel ?? t('confirm.cancel'),
         onApply: () => resolveConfirm('ok'),
+        onCancel: () => resolveConfirm(null),
       }}
       onClose={() => resolveConfirm(null)}
       onExitComplete={() => {
