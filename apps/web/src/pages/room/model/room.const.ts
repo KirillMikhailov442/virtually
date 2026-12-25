@@ -2,8 +2,6 @@ import type { IRoomParticipant } from '../types';
 
 import { Locale } from '@shared/i18n';
 
-import { USER } from '@entities/user';
-
 const PILL_COLORS = ['#efb062', '#ff9486', '#8be269'] as const;
 
 const SELF_COLOR = '#b0a7dc';
@@ -26,8 +24,8 @@ const toParticipants = (names: readonly string[]): readonly IRoomParticipant[] =
 
 const getBaseNames = (locale: Locale): readonly string[] => (locale === Locale.Ru ? RU_BASE_NAMES : EN_BASE_NAMES);
 
-export const getRoomParticipants = (locale: Locale, count: number): readonly IRoomParticipant[] => {
-  const self: IRoomParticipant = { name: USER[locale].name, color: SELF_COLOR };
+export const getRoomParticipants = (locale: Locale, count: number, selfName: string): readonly IRoomParticipant[] => {
+  const self: IRoomParticipant = { name: selfName, color: SELF_COLOR };
   const base = toParticipants(getBaseNames(locale));
   const others = base.slice(0, Math.max(0, count - 1));
   const fillers = Array.from({ length: Math.max(0, count - 1 - base.length) }, (_, index) => ({

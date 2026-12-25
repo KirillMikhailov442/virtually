@@ -2,7 +2,7 @@ export { confirmEmailFetch, meFetch, resendEmailConfirmationFetch, updateMeFetch
 export { UserMutationKeys } from './api/user-keys.const';
 export { useResendEmailConfirmation, useUpdateMe } from './api/user.mutations';
 export { useEmailConfirmationCooldown } from './hooks/use-email-confirmation-cooldown';
-export { USER } from './model/user.const';
+export { getUserFullName } from './lib/get-user-full-name';
 export { UserAvatar } from './ui/user-avatar';
 export { RoleType } from './model/role-type.const';
 export {
@@ -19,6 +19,5 @@ export type {
   IConfirmEmailRequest,
   IConfirmEmailResponse,
   IUpdateUserRequest,
-  IUser,
   IUserResponse,
 } from './types';

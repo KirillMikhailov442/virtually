@@ -11,16 +11,19 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from '@shared/i18n';
 import { Input, Tooltip } from '@shared/ui';
 
-import type { ICallLobby } from '@entities/call';
+import { ParticipantStatus } from '@entities/room';
+import type { IRoom, IRoomParticipant } from '@entities/room';
 
 interface CallDetailsProps {
-  lobby: ICallLobby;
+  room: IRoom;
+  participants: readonly IRoomParticipant[];
   media: IMediaDevices;
 }
 
-export const CallDetails = ({ lobby, media }: CallDetailsProps) => {
+export const CallDetails = ({ room, participants, media }: CallDetailsProps) => {
   const t = useTranslations();
-  const dateLabel = useLobbyDateLabel(lobby);
+  const dateLabel = useLobbyDateLabel(room);
+  const inCallCount = participants.filter((participant) => participant.status === ParticipantStatus.Joined).length;
 
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -35,7 +38,7 @@ export const CallDetails = ({ lobby, media }: CallDetailsProps) => {
     };
   }, []);
 
-  const canJoin = !lobby.hasPassword || password.length > 0;
+  const canJoin = !room.hasPassword || password.length > 0;
 
   const deviceStatusLabel = (enabled: boolean): string => {
     if (media.status !== 'ready') {
@@ -57,22 +60,22 @@ export const CallDetails = ({ lobby, media }: CallDetailsProps) => {
           {dateLabel}
         </Text>
         <Heading as="h2" fontSize="24px" fontWeight="700" margin={0}>
-          {lobby.name}
+          {room.topic}
         </Heading>
         <Box className={s.participantsRow}>
           <Box className={s.avatars}>
-            {lobby.participants.map((participant, index) => (
+            {participants.map((participant, index) => (
               <span
-                key={participant.name}
+                key={participant.id}
                 className={s.participantAvatar}
                 style={{ backgroundColor: AVATAR_COLORS[index % AVATAR_COLORS.length] }}
               >
-                {getInitials(participant.name)}
+                {getInitials(participant.displayName)}
               </span>
             ))}
           </Box>
           <Text color="app.muted" fontSize="14px" margin={0}>
-            {t('lobby.inCall', { count: lobby.inCallCount })}
+            {t('lobby.inCall', { count: inCallCount })}
           </Text>
         </Box>
       </Box>
@@ -96,7 +99,7 @@ export const CallDetails = ({ lobby, media }: CallDetailsProps) => {
           </span>
         </Box>
       </Box>
-      {lobby.hasPassword && (
+      {room.hasPassword && (
         <Box className={s.passwordBlock}>
           <label className={s.passwordLabel} htmlFor="lobby-password">
             {t('lobby.passwordLabel')}

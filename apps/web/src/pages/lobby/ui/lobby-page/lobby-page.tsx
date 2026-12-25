@@ -1,4 +1,3 @@
-import { lobbyQueryOptions } from '../../api/call-lobby.queries';
 import { useMediaDevices } from '../../hooks/use-media-devices';
 import { CallDetails } from '../call-details';
 import { VideoPreview } from '../video-preview';
@@ -8,15 +7,17 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useParams } from '@tanstack/react-router';
 
 import { RoutePath } from '@shared/config';
-import { useLocale } from '@shared/i18n';
 import { AppLogo } from '@shared/ui';
 
-import { USER } from '@entities/user';
+import { roomParticipantsQueryOptions, roomQueryOptions } from '@entities/room';
+import { useSession } from '@entities/session';
+import { getUserFullName } from '@entities/user';
 
 export const LobbyPage = () => {
   const { callId } = useParams({ from: RoutePath.Lobby });
-  const { locale } = useLocale();
-  const { data: lobby } = useSuspenseQuery(lobbyQueryOptions(callId, locale));
+  const { session } = useSession();
+  const { data: room } = useSuspenseQuery(roomQueryOptions(callId));
+  const { data: participants } = useSuspenseQuery(roomParticipantsQueryOptions(callId));
   const media = useMediaDevices();
 
   return (
@@ -26,8 +27,8 @@ export const LobbyPage = () => {
           <AppLogo titleAs="h1" />
         </Box>
         <Box className={s.cardsRow}>
-          <VideoPreview media={media} name={USER[locale].name} />
-          <CallDetails lobby={lobby} media={media} />
+          <VideoPreview media={media} name={getUserFullName(session.user)} />
+          <CallDetails media={media} participants={participants.items} room={room} />
         </Box>
       </Box>
     </Box>

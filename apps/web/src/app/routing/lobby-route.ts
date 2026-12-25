@@ -3,10 +3,11 @@ import { rootRoute } from './root-route';
 import { createRoute } from '@tanstack/react-router';
 
 import { RoutePath } from '@shared/config';
-import { getLocale } from '@shared/i18n';
 import { RouteError, RoutePending } from '@shared/ui';
 
-import { lobbyCallIdSchema, LobbyPage, lobbyQueryOptions } from '@pages/lobby';
+import { roomParticipantsQueryOptions, roomQueryOptions } from '@entities/room';
+
+import { lobbyCallIdSchema, LobbyPage } from '@pages/lobby';
 
 export const lobbyRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -17,7 +18,10 @@ export const lobbyRoute = createRoute({
   },
   beforeLoad: async ({ context, params }) => {
     await requireAuthGuard();
-    await context.queryClient.ensureQueryData(lobbyQueryOptions(params.callId, getLocale()));
+    await Promise.all([
+      context.queryClient.ensureQueryData(roomQueryOptions(params.callId)),
+      context.queryClient.ensureQueryData(roomParticipantsQueryOptions(params.callId)),
+    ]);
   },
   pendingComponent: RoutePending,
   errorComponent: RouteError,

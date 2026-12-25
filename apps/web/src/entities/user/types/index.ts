@@ -3,6 +3,5 @@ export type {
   IConfirmEmailRequest,
   IConfirmEmailResponse,
   IUpdateUserRequest,
-  IUser,
   IUserResponse,
 } from './user.types';

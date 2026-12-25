@@ -9,13 +9,17 @@ import { useNavigate, useSearch } from '@tanstack/react-router';
 import { RoutePath } from '@shared/config';
 import { useLocale, useTranslations } from '@shared/i18n';
 
+import { useSession } from '@entities/session';
+import { getUserFullName } from '@entities/user';
+
 export const RoomPage = () => {
   const { locale } = useLocale();
   const t = useTranslations();
+  const { session } = useSession();
   const navigate = useNavigate();
   const search = useSearch({ from: RoutePath.Rooms });
   const count = search.count ?? DEFAULT_PARTICIPANT_COUNT;
-  const participants = getRoomParticipants(locale, count);
+  const participants = getRoomParticipants(locale, count, getUserFullName(session.user));
 
   const leave = (): void => {
     void navigate({ to: RoutePath.Dashboard });
