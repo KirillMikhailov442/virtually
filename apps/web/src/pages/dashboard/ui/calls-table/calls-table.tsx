@@ -10,7 +10,7 @@ import clsx from 'clsx';
 
 import { useLocale, useTranslations } from '@shared/i18n';
 
-import { formatRoomDuration, getRoomDurationMs } from '@entities/room';
+import { formatRoomDuration, formatRoomStart, getRoomDurationMs } from '@entities/room';
 import type { IRoomListItem } from '@entities/room';
 
 interface CallsTableProps {
@@ -32,6 +32,7 @@ export const CallsTable = ({ rooms, hasNextPage, isFetchingNextPage, onLoadMore,
       <div ref={scrollRef} className={s.scroll}>
         <div className={clsx(s.row, s.headRow)} role="row">
           <span role="columnheader">{t('calls.table.topic')}</span>
+          <span role="columnheader">{t('calls.table.start')}</span>
           <span role="columnheader">{t('calls.table.duration')}</span>
           <span role="columnheader">{t('calls.table.status')}</span>
           <span role="columnheader">{t('calls.table.participants')}</span>
@@ -43,6 +44,9 @@ export const CallsTable = ({ rooms, hasNextPage, isFetchingNextPage, onLoadMore,
           <div key={room.id} className={clsx(s.row, s.bodyRow)} role="row">
             <span className={s.topic} role="cell" title={room.topic}>
               {room.topic}
+            </span>
+            <span className={s.start} role="cell">
+              {formatRoomStart(room.scheduledStartAt, locale)}
             </span>
             <span className={s.duration} role="cell">
               {formatRoomDuration(getRoomDurationMs(room, nowMs), locale)}

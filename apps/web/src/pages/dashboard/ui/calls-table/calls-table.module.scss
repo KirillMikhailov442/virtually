@@ -17,11 +17,11 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) 0.7fr 0.9fr 1.35fr auto;
+  grid-template-columns: minmax(0, 2fr) 1.25fr 0.7fr 0.9fr 1.35fr auto;
   gap: 12px;
   align-items: center;
   padding: 0 20px;
-  min-width: 640px;
+  min-width: 760px;
   font-size: 14px;
 }
 
@@ -48,6 +48,7 @@
   white-space: nowrap;
 }
 
+.start,
 .duration {
   color: var(--chakra-colors-app-muted);
   font-variant-numeric: tabular-nums;

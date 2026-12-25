@@ -200,7 +200,8 @@
       "topic": "Topic",
       "duration": "Duration",
       "status": "Status",
-      "participants": "Participants"
+      "participants": "Participants",
+      "start": "Start time"
     }
   },
   "dashboard": {

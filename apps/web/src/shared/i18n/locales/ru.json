@@ -200,7 +200,8 @@
       "topic": "Тема",
       "duration": "Длительность",
       "status": "Статус",
-      "participants": "Участники"
+      "participants": "Участники",
+      "start": "Время начала"
     }
   },
   "dashboard": {

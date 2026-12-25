@@ -12,7 +12,7 @@ export const useRowActionItems = (room: IRoomListItem): readonly IRowActionView[
   const t = useTranslations();
   const startRoom = useStartRoom();
   const endRoom = useEndRoom();
-  const roomUrl = getRoomUrl(room.slug);
+  const roomUrl = getRoomUrl(room.id);
 
   const share = (): void => {
     void navigator.clipboard.writeText(roomUrl).then(
