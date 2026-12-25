@@ -9,7 +9,7 @@
 
   &[data-selected] {
     background: var(--chakra-colors-app-accent);
-    color: var(--chakra-colors-app-onAccent);
+    color: var(--chakra-colors-app-on-accent);
   }
 
   &[data-today]:not([data-selected]) {
