@@ -5,4 +5,5 @@ export interface IRowActionView {
   label: string;
   icon: LucideIcon;
   onSelect: () => void;
+  disabled?: boolean;
 }

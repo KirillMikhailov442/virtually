@@ -169,20 +169,43 @@
   "calls": {
     "emptyTitle": "Звонков пока нет",
     "emptyDescription": "Создайте первый звонок или поделитесь ссылкой на существующий",
-    "history": "История звонков",
+    "history": "Мои звонки",
+    "emptyFilteredTitle": "Ничего не найдено",
+    "emptyFilteredDescription": "Попробуйте изменить запрос или сбросить фильтры",
+    "statusFilterLabel": "Фильтр по статусу",
+    "searchLabel": "Поиск по звонкам",
+    "searchPlaceholder": "Поиск по звонкам",
+    "resetFilters": "Сбросить фильтры",
+    "loading": "Загрузка звонков",
+    "loadingMore": "Загрузка…",
+    "linkCopied": "Ссылка скопирована",
+    "linkCopyFailed": "Не удалось скопировать ссылку",
+    "startFailed": "Не удалось начать звонок",
+    "endFailed": "Не удалось завершить звонок",
+    "status": {
+      "all": "Все",
+      "open": "Запланирована",
+      "started": "Идёт",
+      "closed": "Завершена",
+      "unknown": "—"
+    },
     "table": {
-      "name": "Название",
-      "date": "Дата",
-      "from": "Начало",
-      "to": "Конец",
+      "topic": "Тема",
       "duration": "Длительность",
+      "status": "Статус",
       "participants": "Участники"
     }
+  },
+  "dashboard": {
+    "create": "Создать",
+    "join": "Присоединиться"
   },
   "rowActions": {
     "label": "Действия",
     "goTo": "Перейти",
-    "share": "Поделиться"
+    "share": "Поделиться",
+    "start": "Начать",
+    "end": "Завершить"
   },
   "lobby": {
     "accessTitle": "Разрешите доступ к камере и микрофону",

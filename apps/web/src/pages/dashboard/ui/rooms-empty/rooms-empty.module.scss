@@ -1,0 +1,28 @@
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  height: var(--v-control);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--v-radius-control);
+  background: var(--chakra-colors-app-accent);
+  color: var(--chakra-colors-app-on-accent);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: var(--chakra-colors-app-accent-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--chakra-colors-app-accent);
+    outline-offset: 2px;
+  }
+}

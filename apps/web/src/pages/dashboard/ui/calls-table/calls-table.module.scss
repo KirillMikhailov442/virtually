@@ -1,13 +1,23 @@
 .table {
-  background: var(--chakra-colors-app-card);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   border-radius: var(--v-radius-card);
-  overflow-x: auto;
+  background: var(--chakra-colors-app-card);
+  overflow: hidden;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
   padding-bottom: 8px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 2.2fr 1fr 0.8fr 0.8fr 1fr 1.4fr auto;
+  grid-template-columns: minmax(0, 2fr) 0.7fr 0.9fr 1.35fr auto;
   gap: 12px;
   align-items: center;
   padding: 0 20px;
@@ -16,9 +26,13 @@
 }
 
 .headRow {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   height: 44px;
   font-size: 12px;
   color: var(--chakra-colors-app-muted);
+  background: var(--chakra-colors-app-card);
   border-bottom: 1px solid var(--chakra-colors-app-line);
 }
 
@@ -27,17 +41,39 @@
   border-bottom: 1px solid var(--chakra-colors-app-line-soft);
 }
 
-.name {
+.topic {
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .duration {
   color: var(--chakra-colors-app-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.actionsHeader {
+  text-align: right;
 }
 
 .actions {
   display: flex;
   justify-content: flex-end;
+}
+
+.sentinel {
+  height: 1px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  font-size: 13px;
+  color: var(--chakra-colors-app-muted);
 }
 
 @include breakpoint-down(tablet) {

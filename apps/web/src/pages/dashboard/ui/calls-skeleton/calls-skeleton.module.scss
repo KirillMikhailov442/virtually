@@ -1,0 +1,97 @@
+.table {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--v-radius-card);
+  background: var(--chakra-colors-app-card);
+  overflow: hidden;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 0.7fr 0.9fr 1.35fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 0 20px;
+  min-width: 640px;
+  font-size: 14px;
+}
+
+.headRow {
+  height: 44px;
+  font-size: 12px;
+  color: var(--chakra-colors-app-muted);
+  border-bottom: 1px solid var(--chakra-colors-app-line);
+}
+
+.bodyRow {
+  height: 52px;
+  border-bottom: 1px solid var(--chakra-colors-app-line-soft);
+}
+
+.bar {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background-color: var(--chakra-colors-app-btn);
+  background-image: linear-gradient(90deg, transparent 0%, var(--chakra-colors-app-hover) 50%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.topicBar {
+  width: 70%;
+}
+
+.durationBar {
+  width: 55%;
+}
+
+.statusBar {
+  width: 60px;
+  height: 20px;
+}
+
+.participantsBar {
+  width: 84px;
+}
+
+.actionBar {
+  justify-self: end;
+  width: 24px;
+  height: 24px;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
+
+@include breakpoint-down(tablet) {
+  .row {
+    padding: 0 16px;
+  }
+}

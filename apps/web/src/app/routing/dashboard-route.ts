@@ -3,17 +3,21 @@ import { rootRoute } from './root-route';
 import { createRoute } from '@tanstack/react-router';
 
 import { RoutePath } from '@shared/config';
-import { getLocale } from '@shared/i18n';
 import { RouteError, RoutePending } from '@shared/ui';
 
-import { callsQueryOptions, DashboardPage } from '@pages/dashboard';
+import { roomsInfiniteQueryOptions } from '@entities/room';
+
+import { DashboardPage, normalizeRoomsSearch, roomsSearchSchema, toRoomsQuery } from '@pages/dashboard';
 
 export const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: RoutePath.Dashboard,
-  beforeLoad: async ({ context }) => {
+  validateSearch: roomsSearchSchema,
+  beforeLoad: async ({ context, search }) => {
     await requireAuthGuard();
-    await context.queryClient.ensureQueryData(callsQueryOptions(getLocale()));
+    void context.queryClient.prefetchInfiniteQuery(
+      roomsInfiniteQueryOptions(toRoomsQuery(normalizeRoomsSearch(search))),
+    );
   },
   pendingComponent: RoutePending,
   errorComponent: RouteError,

@@ -169,20 +169,43 @@
   "calls": {
     "emptyTitle": "No calls yet",
     "emptyDescription": "Create your first call or share a link to an existing one",
-    "history": "Call history",
+    "history": "My calls",
+    "emptyFilteredTitle": "Nothing found",
+    "emptyFilteredDescription": "Try changing your search or resetting filters",
+    "statusFilterLabel": "Filter by status",
+    "searchLabel": "Search calls",
+    "searchPlaceholder": "Search calls",
+    "resetFilters": "Reset filters",
+    "loading": "Loading calls",
+    "loadingMore": "Loading…",
+    "linkCopied": "Link copied",
+    "linkCopyFailed": "Couldn't copy link",
+    "startFailed": "Couldn't start the call",
+    "endFailed": "Couldn't end the call",
+    "status": {
+      "all": "All",
+      "open": "Scheduled",
+      "started": "Live",
+      "closed": "Ended",
+      "unknown": "—"
+    },
     "table": {
-      "name": "Title",
-      "date": "Date",
-      "from": "Start",
-      "to": "End",
+      "topic": "Topic",
       "duration": "Duration",
+      "status": "Status",
       "participants": "Participants"
     }
+  },
+  "dashboard": {
+    "create": "Create",
+    "join": "Join"
   },
   "rowActions": {
     "label": "Actions",
     "goTo": "Open",
-    "share": "Share"
+    "share": "Share",
+    "start": "Start",
+    "end": "End"
   },
   "lobby": {
     "accessTitle": "Allow camera and microphone access",
