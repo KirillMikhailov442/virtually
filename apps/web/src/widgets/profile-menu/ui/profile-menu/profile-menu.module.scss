@@ -20,6 +20,7 @@
   width: 36px;
   height: 36px;
   flex: none;
+  overflow: hidden;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -94,6 +95,7 @@
 }
 
 .avatarButton {
+  display: block;
   width: var(--v-control);
   height: var(--v-control);
   border: 0;
@@ -105,4 +107,12 @@
   font-family: inherit;
   font-weight: 700;
   font-size: 15px;
+  overflow: hidden;
+}
+
+.avatarImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

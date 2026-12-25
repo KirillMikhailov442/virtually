@@ -10,6 +10,7 @@ export interface IUserResponse {
   name: string;
   surname: string;
   email: string;
+  avatarUrl: string;
   isConfirmedEmail: boolean;
   isBlocked: boolean;
   createdAt: string;
