@@ -5,10 +5,17 @@ import './styles/index.scss';
 
 import { router } from './routing/router';
 
+import { Toaster } from '@shared/ui';
+
 import { useSessionBootstrap } from '@entities/session';
 
 export const App = () => {
   useSessionBootstrap();
 
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Toaster />
+    </>
+  );
 };
