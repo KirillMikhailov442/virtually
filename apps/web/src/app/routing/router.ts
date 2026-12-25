@@ -1,5 +1,6 @@
 import { queryClient } from '../providers/query-provider';
 import { checkEmailRoute } from './check-email-route';
+import { confirmEmailRoute } from './confirm-email-route';
 import { dashboardRoute } from './dashboard-route';
 import { lobbyRoute } from './lobby-route';
 import { roomsRoute } from './rooms-route';
@@ -19,6 +20,7 @@ const routeTree = rootRoute.addChildren([
   signUpRoute,
   signInRoute,
   checkEmailRoute,
+  confirmEmailRoute,
   lobbyRoute,
   roomsRoute,
 ]);

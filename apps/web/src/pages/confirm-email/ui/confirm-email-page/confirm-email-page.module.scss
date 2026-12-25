@@ -1,0 +1,26 @@
+.root {
+  min-height: 100vh;
+}
+
+.main {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@include breakpoint-down(tablet) {
+  .main {
+    padding: 32px 20px;
+  }
+}

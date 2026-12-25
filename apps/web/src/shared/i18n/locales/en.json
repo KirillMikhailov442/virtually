@@ -99,6 +99,25 @@
     "resendFailed": "Could not send the email. Please try again.",
     "back": "Back to sign up"
   },
+  "confirmEmail": {
+    "confirmed": {
+      "title": "Email confirmed",
+      "description": "You can now use all the features of your account."
+    },
+    "alreadyConfirmed": {
+      "title": "Email already confirmed",
+      "description": "Your email was confirmed earlier — you can proceed to sign in."
+    },
+    "invalid": {
+      "title": "Invalid link",
+      "description": "The confirmation link has expired or contains an invalid token. Request a new email."
+    },
+    "error": {
+      "title": "Could not confirm email",
+      "description": "A temporary error occurred. Try opening the link again later."
+    },
+    "goToDashboard": "Go to dashboard"
+  },
   "modal": {
     "close": "Close"
   },

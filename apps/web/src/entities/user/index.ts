@@ -1,4 +1,4 @@
-export { meFetch, resendEmailConfirmationFetch } from './api/user.api';
+export { confirmEmailFetch, meFetch, resendEmailConfirmationFetch } from './api/user.api';
 export { UserMutationKeys } from './api/user-keys.const';
 export { useResendEmailConfirmation } from './api/user.mutations';
 export { useEmailConfirmationCooldown } from './hooks/use-email-confirmation-cooldown';

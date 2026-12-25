@@ -5,6 +5,7 @@ export const AppRoute = {
   SignUp: RoutePath.SignUp,
   SignIn: RoutePath.SignIn,
   CheckEmail: RoutePath.CheckEmail,
+  ConfirmEmail: RoutePath.ConfirmEmail,
   Lobby: RoutePath.Lobby,
   Rooms: RoutePath.Rooms,
 } as const;

@@ -3,6 +3,7 @@ export const RoutePath = {
   SignUp: '/sign-up',
   SignIn: '/sign-in',
   CheckEmail: '/check-email',
+  ConfirmEmail: '/confirm-email',
   Lobby: '/lobby/$callId',
   Rooms: '/rooms/$roomId',
 } as const;

@@ -16,3 +16,13 @@ export interface IUserResponse {
   updatedAt: string;
   roles: readonly RoleType[];
 }
+
+export type ConfirmEmailStatus = 'confirmed' | 'already_confirmed';
+
+export interface IConfirmEmailRequest {
+  token: string;
+}
+
+export interface IConfirmEmailResponse {
+  status: ConfirmEmailStatus;
+}
