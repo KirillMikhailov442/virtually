@@ -1,4 +1,4 @@
-import type { RoomStatus } from '../model/room-status.const';
+import type { ParticipantStatus, RoomStatus } from '../model';
 
 export interface IRoomParticipantSummary {
   id: string | null;
@@ -7,13 +7,12 @@ export interface IRoomParticipantSummary {
   avatarUrl: string;
 }
 
-export interface IRoomListItem {
+export interface IRoom {
   id: string;
   organizerId: string;
-  slug: string;
   topic: string;
   maxParticipants: number;
-  status: string;
+  status: RoomStatus;
   livekitRoom: string;
   scheduledStartAt: string;
   scheduledEndAt: string;
@@ -22,7 +21,26 @@ export interface IRoomListItem {
   updatedAt: string;
   startedAt: string | null;
   endedAt: string | null;
+}
+
+export interface IRoomListItem extends IRoom {
   participants: readonly IRoomParticipantSummary[];
+}
+
+export interface IRoomParticipant {
+  id: string;
+  roomId: string;
+  userId: string | null;
+  displayName: string;
+  status: ParticipantStatus;
+  livekitIdentity: string | null;
+  reservedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  firstJoinedAt: string | null;
+  lastJoinedAt: string | null;
+  disconnectedAt: string | null;
+  leftAt: string | null;
 }
 
 export interface IPaginationMeta {
@@ -36,7 +54,20 @@ export interface IRoomsPage {
   meta: IPaginationMeta;
 }
 
+export interface IRoomParticipantsPage {
+  items: readonly IRoomParticipant[];
+  meta: IPaginationMeta;
+}
+
 export interface IRoomsQuery {
   search?: string;
   status?: RoomStatus;
+}
+
+export interface ICreateRoomRequest {
+  topic: string;
+  maxParticipants: number;
+  scheduledStartAt: string;
+  scheduledEndAt: string;
+  password?: string;
 }

@@ -1,7 +1,7 @@
 import type { IRoomsQuery } from '../types';
-import { roomListKeys } from './room-keys.const';
-import { roomsFetch } from './room.api';
-import { infiniteQueryOptions } from '@tanstack/react-query';
+import { roomDetailKeys, roomListKeys, roomParticipantsKeys } from './room-keys.const';
+import { roomFetch, roomParticipantsFetch, roomsFetch } from './room.api';
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 
 export const roomsInfiniteQueryOptions = (filters: IRoomsQuery) =>
   infiniteQueryOptions({
@@ -13,4 +13,16 @@ export const roomsInfiniteQueryOptions = (filters: IRoomsQuery) =>
 
       return page * pageSize < total ? page + 1 : undefined;
     },
+  });
+
+export const roomQueryOptions = (roomId: string) =>
+  queryOptions({
+    queryKey: roomDetailKeys.byId(roomId),
+    queryFn: ({ signal }) => roomFetch(roomId, signal),
+  });
+
+export const roomParticipantsQueryOptions = (roomId: string) =>
+  queryOptions({
+    queryKey: roomParticipantsKeys.byRoomId(roomId),
+    queryFn: ({ signal }) => roomParticipantsFetch(roomId, signal),
   });

@@ -1,6 +1,19 @@
-import { RoomMutationKeys, RoomQueryKeys } from './room-keys.const';
-import { endRoomFetch, startRoomFetch } from './room.api';
+import type { ICreateRoomRequest } from '../types';
+import { roomDetailKeys, RoomMutationKeys, RoomQueryKeys } from './room-keys.const';
+import { createRoomFetch, endRoomFetch, startRoomFetch } from './room.api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+export const useCreateRoom = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationKey: [RoomMutationKeys.Create],
+    mutationFn: (request: ICreateRoomRequest) => createRoomFetch(request),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: [RoomQueryKeys.List] });
+    },
+  });
+};
 
 export const useStartRoom = () => {
   const queryClient = useQueryClient();
@@ -8,8 +21,9 @@ export const useStartRoom = () => {
   return useMutation({
     mutationKey: [RoomMutationKeys.Start],
     mutationFn: startRoomFetch,
-    onSuccess: () => {
+    onSuccess: (_data, roomId) => {
       void queryClient.invalidateQueries({ queryKey: [RoomQueryKeys.List] });
+      void queryClient.invalidateQueries({ queryKey: roomDetailKeys.byId(roomId) });
     },
   });
 };
@@ -20,8 +34,9 @@ export const useEndRoom = () => {
   return useMutation({
     mutationKey: [RoomMutationKeys.End],
     mutationFn: endRoomFetch,
-    onSuccess: () => {
+    onSuccess: (_data, roomId) => {
       void queryClient.invalidateQueries({ queryKey: [RoomQueryKeys.List] });
+      void queryClient.invalidateQueries({ queryKey: roomDetailKeys.byId(roomId) });
     },
   });
 };
