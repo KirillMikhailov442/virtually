@@ -3,6 +3,7 @@ import { getProfileMenuUserView } from '../../lib/get-profile-menu-user-view';
 import s from './profile-menu.module.scss';
 import { Box, Menu, Portal } from '@chakra-ui/react';
 import clsx from 'clsx';
+import { Fragment } from 'react';
 
 import { useTranslations } from '@shared/i18n';
 
@@ -39,17 +40,19 @@ export const ProfileMenu = () => {
               const Icon = item.icon;
 
               return (
-                <Menu.Item
-                  key={item.id}
-                  className={s.menuItem}
-                  closeOnSelect={item.closeOnSelect}
-                  onClick={item.onSelect}
-                  value={item.id}
-                >
-                  <Icon aria-hidden="true" className={s.menuItemIcon} size={16} strokeWidth={1.8} />
-                  <span>{item.label}</span>
-                  {item.value !== undefined && <span className={s.menuItemValue}>{item.value}</span>}
-                </Menu.Item>
+                <Fragment key={item.id}>
+                  {item.dividerBefore === true && <Box className={s.menuDivider} />}
+                  <Menu.Item
+                    className={s.menuItem}
+                    closeOnSelect={item.closeOnSelect}
+                    onClick={item.onSelect}
+                    value={item.id}
+                  >
+                    <Icon aria-hidden="true" className={s.menuItemIcon} size={16} strokeWidth={1.8} />
+                    <span>{item.label}</span>
+                    {item.value !== undefined && <span className={s.menuItemValue}>{item.value}</span>}
+                  </Menu.Item>
+                </Fragment>
               );
             })}
             <Box className={s.menuFooter}>

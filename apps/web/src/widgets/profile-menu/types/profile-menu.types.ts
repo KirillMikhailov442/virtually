@@ -6,6 +6,7 @@ export interface IProfileMenuItemView {
   value?: string;
   icon: LucideIcon;
   closeOnSelect: boolean;
+  dividerBefore?: boolean;
   disabled?: boolean;
   onSelect: () => void;
 }

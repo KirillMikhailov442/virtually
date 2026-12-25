@@ -1,10 +1,11 @@
 import { NEXT_THEME, THEME_ICONS, THEME_LABELS } from '../model/theme-menu.const';
 import type { IProfileMenuItems, IProfileMenuItemView } from '../types';
 import { useNavigate } from '@tanstack/react-router';
-import { Globe, LogOut, UserRound } from 'lucide-react';
+import { Globe, LogIn, LogOut, Plus, UserRound } from 'lucide-react';
 
 import { RoutePath } from '@shared/config';
 import { Locale, useLocale, useTranslations } from '@shared/i18n';
+import { useIsTablet } from '@shared/lib';
 import { ModalId, useModal } from '@shared/modal';
 import { useTheme } from '@shared/theme';
 
@@ -23,7 +24,10 @@ export const useProfileMenuItems = (): IProfileMenuItems => {
   const navigate = useNavigate();
   const { locale, setLocale } = useLocale();
   const { theme, setTheme } = useTheme();
+  const isTablet = useIsTablet();
   const { open: openProfile } = useModal(ModalId.Profile);
+  const { open: openCreateCall } = useModal(ModalId.CallCreate);
+  const { open: openJoinCall } = useModal(ModalId.CallJoin);
   const logoutMutation = useLogout();
 
   const logout = (): void => {
@@ -34,12 +38,33 @@ export const useProfileMenuItems = (): IProfileMenuItems => {
     });
   };
 
+  const actionItems: readonly IProfileMenuItemView[] = isTablet
+    ? [
+        {
+          id: 'create-call',
+          label: t('dashboard.create'),
+          icon: Plus,
+          closeOnSelect: true,
+          onSelect: () => openCreateCall(),
+        },
+        {
+          id: 'join-call',
+          label: t('dashboard.join'),
+          icon: LogIn,
+          closeOnSelect: true,
+          onSelect: () => openJoinCall(),
+        },
+      ]
+    : [];
+
   const items: readonly IProfileMenuItemView[] = [
+    ...actionItems,
     {
       id: 'profile',
       label: t('profile.profile'),
       icon: UserRound,
       closeOnSelect: true,
+      dividerBefore: isTablet,
       onSelect: openProfile,
     },
     {
