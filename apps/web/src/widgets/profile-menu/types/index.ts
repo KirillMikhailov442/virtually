@@ -1,1 +1,1 @@
-export type { IProfileMenuItemView } from './profile-menu.types';
+export type { IProfileMenuItems, IProfileMenuItemView } from './profile-menu.types';

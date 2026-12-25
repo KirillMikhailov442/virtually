@@ -6,5 +6,11 @@ export interface IProfileMenuItemView {
   value?: string;
   icon: LucideIcon;
   closeOnSelect: boolean;
+  disabled?: boolean;
   onSelect: () => void;
+}
+
+export interface IProfileMenuItems {
+  items: readonly IProfileMenuItemView[];
+  logoutItem: IProfileMenuItemView;
 }

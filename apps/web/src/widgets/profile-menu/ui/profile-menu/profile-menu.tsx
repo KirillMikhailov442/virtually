@@ -1,20 +1,19 @@
 import { useProfileMenuItems } from '../../hooks/use-profile-menu-items';
+import { getProfileMenuUserView } from '../../lib/get-profile-menu-user-view';
 import s from './profile-menu.module.scss';
 import { Box, Menu, Portal } from '@chakra-ui/react';
 import clsx from 'clsx';
-import { LogOut } from 'lucide-react';
 
-import { useLocale, useTranslations } from '@shared/i18n';
+import { useTranslations } from '@shared/i18n';
 
-import { USER } from '@entities/user';
+import { useSession } from '@entities/session';
 
 export const ProfileMenu = () => {
   const t = useTranslations();
-  const { locale } = useLocale();
-  const items = useProfileMenuItems();
-
-  const user = USER[locale];
-  const initials = user.name.charAt(0).toUpperCase();
+  const { items, logoutItem } = useProfileMenuItems();
+  const { session } = useSession();
+  const { fullName, initials } = getProfileMenuUserView(session.user);
+  const LogoutIcon = logoutItem.icon;
 
   return (
     <Menu.Root positioning={{ placement: 'bottom-end', offset: { mainAxis: 8 } }}>
@@ -30,9 +29,9 @@ export const ProfileMenu = () => {
               <span aria-hidden="true" className={s.userAvatar}>
                 {initials}
               </span>
-              <Box display="flex" flexDirection="column" gap="2px" minWidth="0">
-                <span className={s.userName}>{user.name}</span>
-                <span className={s.userEmail}>{user.email}</span>
+              <Box className={s.userInfo} display="flex" flexDirection="column" gap="2px" minWidth="0">
+                <span className={s.userName}>{fullName}</span>
+                <span className={s.userEmail}>{session.user?.email}</span>
               </Box>
             </Box>
             {items.map((item) => {
@@ -53,9 +52,15 @@ export const ProfileMenu = () => {
               );
             })}
             <Box className={s.menuFooter}>
-              <Menu.Item className={clsx(s.menuItem, s.menuItemDanger)} closeOnSelect={true} value="logout">
-                <LogOut aria-hidden="true" className={s.menuItemIcon} size={18} strokeWidth={1.8} />
-                {t('profile.logout')}
+              <Menu.Item
+                className={clsx(s.menuItem, s.menuItemDanger)}
+                closeOnSelect={logoutItem.closeOnSelect}
+                disabled={logoutItem.disabled}
+                onClick={logoutItem.onSelect}
+                value={logoutItem.id}
+              >
+                <LogoutIcon aria-hidden="true" className={s.menuItemIcon} size={18} strokeWidth={1.8} />
+                {logoutItem.label}
               </Menu.Item>
             </Box>
           </Menu.Content>

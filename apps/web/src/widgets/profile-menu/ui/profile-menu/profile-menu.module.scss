@@ -30,16 +30,26 @@
   color: var(--chakra-colors-app-avatar-fg);
 }
 
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
 .userName {
   font-weight: 700;
   font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .userEmail {
+  display: block;
   font-size: 12px;
   color: var(--chakra-colors-app-muted);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .menuItem {
