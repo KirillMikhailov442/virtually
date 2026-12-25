@@ -18,6 +18,13 @@ export interface IUserResponse {
   roles: readonly RoleType[];
 }
 
+export interface IUpdateUserRequest {
+  name?: string | null;
+  surname?: string | null;
+  email?: string | null;
+  password?: string | null;
+}
+
 export type ConfirmEmailStatus = 'confirmed' | 'already_confirmed';
 
 export interface IConfirmEmailRequest {

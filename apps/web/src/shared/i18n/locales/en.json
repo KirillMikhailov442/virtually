@@ -20,6 +20,7 @@
     "firstName": "First name",
     "email": "Email",
     "save": "Save",
+    "success": "Profile updated",
     "errors": {
       "lastNameRequired": "Enter your last name",
       "lastNameTooLong": "Up to 50 characters",
@@ -27,7 +28,9 @@
       "firstNameTooLong": "Up to 50 characters",
       "emailRequired": "Enter your email",
       "emailTooLong": "Up to 254 characters",
-      "emailInvalid": "Invalid email"
+      "emailInvalid": "Invalid email",
+      "emailAlreadyExists": "This email is already in use",
+      "submitFailed": "Could not save the profile. Please try again."
     }
   },
   "signUp": {

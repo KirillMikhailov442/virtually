@@ -1,8 +1,9 @@
-export { confirmEmailFetch, meFetch, resendEmailConfirmationFetch } from './api/user.api';
+export { confirmEmailFetch, meFetch, resendEmailConfirmationFetch, updateMeFetch } from './api/user.api';
 export { UserMutationKeys } from './api/user-keys.const';
-export { useResendEmailConfirmation } from './api/user.mutations';
+export { useResendEmailConfirmation, useUpdateMe } from './api/user.mutations';
 export { useEmailConfirmationCooldown } from './hooks/use-email-confirmation-cooldown';
 export { USER } from './model/user.const';
+export { UserAvatar } from './ui/user-avatar';
 export { RoleType } from './model/role-type.const';
 export {
   MAX_EMAIL_LENGTH,
@@ -13,4 +14,11 @@ export {
   PASSWORD_DIGIT_PATTERN,
   PASSWORD_LETTER_PATTERN,
 } from './model/user-rules.const';
-export type { ConfirmEmailStatus, IConfirmEmailRequest, IConfirmEmailResponse, IUser, IUserResponse } from './types';
+export type {
+  ConfirmEmailStatus,
+  IConfirmEmailRequest,
+  IConfirmEmailResponse,
+  IUpdateUserRequest,
+  IUser,
+  IUserResponse,
+} from './types';

@@ -1,6 +1,5 @@
 import { useProfileMenuItems } from '../../hooks/use-profile-menu-items';
 import { getProfileMenuUserView } from '../../lib/get-profile-menu-user-view';
-import { ProfileAvatar } from './profile-avatar';
 import s from './profile-menu.module.scss';
 import { Box, Menu, Portal } from '@chakra-ui/react';
 import clsx from 'clsx';
@@ -8,6 +7,7 @@ import clsx from 'clsx';
 import { useTranslations } from '@shared/i18n';
 
 import { useSession } from '@entities/session';
+import { UserAvatar } from '@entities/user';
 
 export const ProfileMenu = () => {
   const t = useTranslations();
@@ -20,7 +20,7 @@ export const ProfileMenu = () => {
     <Menu.Root positioning={{ placement: 'bottom-end', offset: { mainAxis: 8 } }}>
       <Menu.Trigger asChild>
         <button aria-label={t('profile.menuLabel')} className={s.avatarButton} type="button">
-          <ProfileAvatar avatarUrl={avatarUrl} initials={initials} />
+          <UserAvatar avatarUrl={avatarUrl} initials={initials} />
         </button>
       </Menu.Trigger>
       <Portal>
@@ -28,7 +28,7 @@ export const ProfileMenu = () => {
           <Menu.Content className={s.menu}>
             <Box className={s.userRow}>
               <span aria-hidden="true" className={s.userAvatar}>
-                <ProfileAvatar avatarUrl={avatarUrl} initials={initials} />
+                <UserAvatar avatarUrl={avatarUrl} initials={initials} />
               </span>
               <Box className={s.userInfo} display="flex" flexDirection="column" gap="2px" minWidth="0">
                 <span className={s.userName}>{fullName}</span>

@@ -1,3 +1,9 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .profile {
   display: flex;
   justify-content: center;
@@ -7,6 +13,7 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;

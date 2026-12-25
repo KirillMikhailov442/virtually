@@ -20,6 +20,7 @@
     "firstName": "Имя",
     "email": "Почта",
     "save": "Сохранить",
+    "success": "Профиль обновлён",
     "errors": {
       "lastNameRequired": "Укажите фамилию",
       "lastNameTooLong": "Не более 50 символов",
@@ -27,7 +28,9 @@
       "firstNameTooLong": "Не более 50 символов",
       "emailRequired": "Укажите почту",
       "emailTooLong": "Не более 254 символов",
-      "emailInvalid": "Некорректная почта"
+      "emailInvalid": "Некорректная почта",
+      "emailAlreadyExists": "Этот адрес уже используется",
+      "submitFailed": "Не удалось сохранить профиль. Попробуйте ещё раз."
     }
   },
   "signUp": {
