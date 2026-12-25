@@ -1,7 +1,8 @@
+import type { ApiErrorCode } from '../model';
 import type { IApiErrorBody, IApiErrorDetail } from '../types';
 
 export class ApiError extends Error {
-  public readonly code: string;
+  public readonly code: ApiErrorCode;
   public readonly statusCode: number;
   public readonly path: string;
   public readonly details: readonly IApiErrorDetail[] | null;

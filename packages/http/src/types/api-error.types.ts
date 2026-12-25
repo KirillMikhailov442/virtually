@@ -1,3 +1,5 @@
+import type { ApiErrorCode } from '../model';
+
 export interface IApiErrorDetail {
   field: string;
   code: string;
@@ -6,7 +8,7 @@ export interface IApiErrorDetail {
 
 export interface IApiErrorBody {
   statusCode: number;
-  code: string;
+  code: ApiErrorCode;
   path: string;
   timestamp?: string;
   message: string;

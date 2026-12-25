@@ -1,3 +1,4 @@
+import { isApiErrorCode } from '../model';
 import type { IApiErrorBody } from '../types';
 
 export const isApiErrorBody = (data: unknown): data is IApiErrorBody => {
@@ -7,5 +8,5 @@ export const isApiErrorBody = (data: unknown): data is IApiErrorBody => {
 
   const body = data as Record<string, unknown>;
 
-  return typeof body.statusCode === 'number' && typeof body.code === 'string' && typeof body.message === 'string';
+  return typeof body.statusCode === 'number' && isApiErrorCode(body.code) && typeof body.message === 'string';
 };
