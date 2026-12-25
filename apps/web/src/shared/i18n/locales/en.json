@@ -168,9 +168,10 @@
   },
   "join": {
     "title": "Join a call",
-    "codeLabel": "Invite link or code",
-    "codePlaceholder": "abc-defg-hij",
-    "action": "Join"
+    "codeLabel": "Call link or ID",
+    "codePlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "action": "Join",
+    "invalid": "Paste a call link or its ID"
   },
   "calls": {
     "emptyTitle": "No calls yet",

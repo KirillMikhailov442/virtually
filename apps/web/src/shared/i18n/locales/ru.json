@@ -168,9 +168,10 @@
   },
   "join": {
     "title": "Войти в звонок",
-    "codeLabel": "Ссылка или код приглашения",
-    "codePlaceholder": "abc-defg-hij",
-    "action": "Войти"
+    "codeLabel": "Ссылка или ID звонка",
+    "codePlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "action": "Войти",
+    "invalid": "Вставьте ссылку на звонок или его ID"
   },
   "calls": {
     "emptyTitle": "Звонков пока нет",

@@ -1,3 +1,4 @@
+import { parseRoomId } from '../../lib/parse-room-id';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
@@ -6,23 +7,31 @@ import { useTranslations } from '@shared/i18n';
 import { Modal, ModalId, useModal } from '@shared/modal';
 import { Field, Input } from '@shared/ui';
 
-import { DEFAULT_LOBBY_ID } from '@entities/call';
-
 export const JoinCallModal = () => {
   const t = useTranslations();
   const navigate = useNavigate();
   const { isOpen, close } = useModal(ModalId.CallJoin);
   const [code, setCode] = useState('');
+  const [error, setError] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     if (isOpen) {
       setCode('');
+      setError(undefined);
     }
   }, [isOpen]);
 
   const join = (): void => {
+    const roomId = parseRoomId(code);
+
+    if (roomId === null) {
+      setError(t('join.invalid'));
+
+      return;
+    }
+
     close();
-    void navigate({ to: RoutePath.Lobby, params: { callId: code.trim() || DEFAULT_LOBBY_ID } });
+    void navigate({ to: RoutePath.Lobby, params: { callId: roomId } });
   };
 
   return (
@@ -38,8 +47,16 @@ export const JoinCallModal = () => {
       open={isOpen}
       title={t('join.title')}
     >
-      <Field htmlFor="join-call-code" label={t('join.codeLabel')}>
-        <Input id="join-call-code" onChange={setCode} placeholder={t('join.codePlaceholder')} value={code} />
+      <Field error={error} htmlFor="join-call-code" label={t('join.codeLabel')}>
+        <Input
+          id="join-call-code"
+          onChange={(value) => {
+            setCode(value);
+            setError(undefined);
+          }}
+          placeholder={t('join.codePlaceholder')}
+          value={code}
+        />
       </Field>
     </Modal>
   );
